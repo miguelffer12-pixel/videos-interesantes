@@ -1,0 +1,203 @@
+{
+ "titulo": "Tu brazo se va a levantar solo",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 1.0
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "Haz esto ahora: tu brazo se va a levantar solo.",
+   "trozos": [
+    "Haz esto *ahora*",
+    "tu *brazo*",
+    "se va a levantar",
+    "*solo*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L1b",
+   "texto": "Y al de al lado, que no ha empujado, no le pasará nada.",
+   "trozos": [
+    "Y al de al lado",
+    "que *no ha empujado*",
+    "no le pasará *nada*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L2",
+   "texto": "Ponte en el marco de una puerta, y empuja hacia fuera con el dorso de la mano. Fuerte. Unos treinta segundos.",
+   "trozos": [
+    "Ponte en el marco",
+    "de una *puerta*",
+    "y empuja hacia fuera",
+    "con el *dorso* de la mano",
+    "*Fuerte*",
+    "Unos *30 segundos*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "linea": "L3",
+   "texto": "Ahora sal, deja el brazo muerto... y mira.",
+   "trozos": [
+    "Ahora *sal*",
+    "deja el brazo *muerto*",
+    "y *mira*"
+   ]
+  },
+  {
+   "pausa": 1.6
+  },
+  {
+   "linea": "L4",
+   "texto": "Sube solo. Como si llevara un globo atado.",
+   "trozos": [
+    "Sube *solo*",
+    "Como si llevara",
+    "un *globo* atado"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L4b",
+   "texto": "A mucha gente le funciona a la primera. Si a ti no, empuja un poco más de rato.",
+   "trozos": [
+    "A mucha gente",
+    "le funciona",
+    "a la *primera*",
+    "Si a ti no",
+    "empuja un poco",
+    "*más de rato*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L5",
+   "texto": "Tiene nombre: fenómeno de Kónstam. Lo describió un neurólogo alemán en mil novecientos quince.",
+   "trozos": [
+    "Tiene nombre:",
+    "fenómeno de *Kohnstamm*",
+    "Lo describió",
+    "un neurólogo alemán",
+    "en *1915*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L6",
+   "texto": "Después de tanto rato empujando, el músculo sigue contrayéndose por su cuenta, aunque tú ya hayas parado.",
+   "trozos": [
+    "Después de tanto rato",
+    "*empujando*",
+    "el músculo sigue",
+    "contrayéndose",
+    "*por su cuenta*",
+    "aunque tú",
+    "ya hayas parado"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L7",
+   "texto": "Como cuando bajas de un barco, y sigues notando el balanceo en tierra firme.",
+   "trozos": [
+    "Como cuando bajas",
+    "de un *barco*",
+    "y sigues notando",
+    "el *balanceo*",
+    "en tierra firme"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s6"
+  },
+  {
+   "linea": "L8",
+   "texto": "Lo más raro es la sensación: el brazo parece más ligero que nunca. Tu cerebro no ha dado la orden de subirlo, así que no lo siente como algo que haces tú.",
+   "trozos": [
+    "Lo más raro",
+    "es la *sensación*",
+    "el brazo parece",
+    "más *ligero* que nunca",
+    "Tu *cerebro*",
+    "no ha dado la orden",
+    "así que no lo siente",
+    "como algo que *haces tú*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s7"
+  },
+  {
+   "linea": "L9",
+   "texto": "Y si intentas bajarlo a la fuerza, notas como si algo empujara desde dentro. Por qué pasa exactamente, todavía se discute.",
+   "trozos": [
+    "Y si intentas",
+    "*bajarlo* a la fuerza",
+    "notas como si algo",
+    "*empujara* desde dentro",
+    "Por qué pasa exactamente",
+    "todavía se *discute*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s8"
+  },
+  {
+   "linea": "L10",
+   "texto": "¿Te ha subido? Cuéntamelo en comentarios.",
+   "trozos": [
+    "¿Te ha *subido*?",
+    "Cuéntamelo",
+    "en *comentarios*"
+   ]
+  },
+  {
+   "pausa": 1.4
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "titulo": "Por qué la tostada cae del lado de la mantequilla",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 0.95
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "¿Por qué la tostada siempre cae del lado de la mantequilla?",
+   "trozos": [
+    "¿Por qué la *tostada*",
+    "siempre cae",
+    "del lado de",
+    "la *mantequilla*?"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L2",
+   "texto": "No es mala suerte. Es física.",
+   "trozos": [
+    "No es *mala suerte*",
+    "Es *física*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L3",
+   "texto": "Cuando se resbala del borde de la mesa, empieza a girar mientras cae.",
+   "trozos": [
+    "Cuando se resbala",
+    "del *borde* de la mesa",
+    "empieza a *girar*",
+    "mientras cae"
+   ]
+  },
+  {
+   "pausa": 0.25
+  },
+  {
+   "linea": "L4",
+   "texto": "Y desde la altura de una mesa normal, le da tiempo a dar más o menos media vuelta. Justo la necesaria para caer boca abajo.",
+   "trozos": [
+    "Y desde la altura",
+    "de una *mesa* normal",
+    "le da tiempo a dar",
+    "más o menos",
+    "*media vuelta*",
+    "Justo la necesaria",
+    "para caer *boca abajo*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L5",
+   "texto": "Es como saltar de un trampolín demasiado bajo: te da tiempo a empezar la voltereta, pero no a terminarla.",
+   "trozos": [
+    "Es como saltar",
+    "de un *trampolín*",
+    "demasiado bajo",
+    "te da tiempo a empezar",
+    "la *voltereta*",
+    "pero *no a terminarla*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L6",
+   "texto": "Lo calculó en mil novecientos noventa y cinco el físico Robert Matius, y le dieron un Ig Nóbel.",
+   "trozos": [
+    "Lo calculó en *1995*",
+    "el físico",
+    "*Robert Matthews*",
+    "y le dieron",
+    "un *Ig Nobel*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L7",
+   "texto": "Años después lo comprobó con más de mil escolares británicos. Tiraron casi diez mil tostadas, y el sesenta y dos por ciento cayó del lado de la mantequilla.",
+   "trozos": [
+    "Años después",
+    "lo *comprobó*",
+    "con más de *mil escolares*",
+    "británicos",
+    "Tiraron casi",
+    "*10.000 tostadas*",
+    "y el *62 %*",
+    "cayó del lado",
+    "de la mantequilla"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L8",
+   "texto": "Para que cayera bien, la mesa tendría que medir más de tres metros. Una mesa para gigantes.",
+   "trozos": [
+    "Para que cayera *bien*",
+    "la mesa tendría",
+    "que medir más de",
+    "*3 metros*",
+    "Una mesa",
+    "para *gigantes*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s6"
+  },
+  {
+   "linea": "L9",
+   "texto": "Y según Matius, las mesas miden lo que miden porque nosotros medimos lo que medimos. Y no podríamos ser mucho más altos sin rompernos la cabeza en cada caída.",
+   "trozos": [
+    "Y según *Matthews*",
+    "las mesas miden",
+    "lo que miden",
+    "porque *nosotros*",
+    "medimos lo que medimos",
+    "Y no podríamos ser",
+    "mucho *más altos*",
+    "sin rompernos la cabeza",
+    "en cada *caída*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "linea": "L10",
+   "texto": "Así que, si tu tostada cae mal, échale la culpa a tu altura.",
+   "trozos": [
+    "Así que",
+    "si tu tostada",
+    "cae *mal*",
+    "échale la culpa",
+    "a tu *altura*"
+   ]
+  },
+  {
+   "pausa": 2.1
+  }
+ ]
+}

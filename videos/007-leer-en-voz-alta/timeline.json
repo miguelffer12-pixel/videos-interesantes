@@ -1,0 +1,170 @@
+{
+ "titulo": "Leer en voz alta",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 0.98
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "Estos dos estudian lo mismo. Uno lo lee en voz alta... y se acuerda de más.",
+   "trozos": [
+    "Estos dos estudian",
+    "lo *mismo*",
+    "Uno lo lee",
+    "en *voz alta*",
+    "y se acuerda",
+    "de *más*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L1b",
+   "texto": "Mismo libro, mismo rato, misma mesa.",
+   "trozos": [
+    "Mismo *libro*",
+    "mismo *rato*",
+    "misma *mesa*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L2",
+   "texto": "Tiene nombre: efecto de producción. Lo que dices en voz alta deja una huella extra en tu memoria.",
+   "trozos": [
+    "Tiene nombre:",
+    "efecto de *producción*",
+    "Lo que dices",
+    "en voz alta",
+    "deja una *huella extra*",
+    "en tu memoria"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L3",
+   "texto": "Al leerlo, no solo lo ves: también lo pronuncias, y te oyes. Y cuando toca recordar, tu cerebro tiene una pista más: esto lo dije yo.",
+   "trozos": [
+    "Al leerlo",
+    "no solo lo *ves*",
+    "también lo *pronuncias*",
+    "y te *oyes*",
+    "Y cuando toca recordar",
+    "tu cerebro tiene",
+    "una *pista* más",
+    "*esto lo dije yo*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L4",
+   "texto": "En dos mil diecisiete, en una universidad de Canadá, compararon cuatro formas de estudiar. La peor: leer en silencio. Después, oír a otra persona. Luego, oírte a ti mismo grabado. Y la mejor: leerlo tú, en voz alta.",
+   "trozos": [
+    "En *2017*",
+    "en una universidad",
+    "de *Canadá*",
+    "compararon",
+    "*4 formas* de estudiar",
+    "La peor:",
+    "leer en *silencio*",
+    "Después, oír",
+    "a *otra persona*",
+    "Luego, oírte",
+    "a ti mismo *grabado*",
+    "Y la mejor:",
+    "leerlo tú",
+    "en *voz alta*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L5",
+   "texto": "Pero tiene trampa. Funciona como un subrayador: si subrayas una frase, destaca. Si lo subrayas todo, no destaca nada.",
+   "trozos": [
+    "Pero tiene *trampa*",
+    "Funciona como",
+    "un *subrayador*",
+    "si subrayas una frase",
+    "*destaca*",
+    "Si lo subrayas *todo*",
+    "no destaca *nada*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L6",
+   "texto": "En los experimentos, cuando todo se leía en voz alta, la ventaja desaparecía.",
+   "trozos": [
+    "En los experimentos",
+    "cuando *todo* se leía",
+    "en voz alta",
+    "la ventaja",
+    "*desaparecía*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L6b",
+   "texto": "Y no hace falta gritar: escribirlo, teclearlo o incluso moverlo con los labios también ayuda.",
+   "trozos": [
+    "Y no hace falta *gritar*",
+    "*escribirlo*",
+    "*teclearlo*",
+    "o incluso moverlo",
+    "con los *labios*",
+    "también ayuda"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L7",
+   "texto": "Así que lee en voz alta solo lo importante. Y un último detalle: a tu cerebro le sirve más tu voz que la de los demás.",
+   "trozos": [
+    "Así que lee en voz alta",
+    "solo lo *importante*",
+    "Y un último detalle:",
+    "a tu cerebro",
+    "le sirve más",
+    "*tu voz*",
+    "que la de los demás"
+   ]
+  },
+  {
+   "pausa": 1.5
+  }
+ ]
+}

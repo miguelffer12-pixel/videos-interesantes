@@ -63,6 +63,8 @@ function monigote(o = {}) {
   else if (o.brazos === 'pensar') { ai = arm(-1, 28); ad = [26, headY + 40]; }
   else if (o.brazos === 'senalar') { ai = arm(-1, 25); ad = [mira >= 0 ? 125 : -125, shY - 30]; }
   else { ai = arm(-1, 25 - (fase == null ? 0 : 22 * swing)); ad = arm(1, 25 + (fase == null ? 0 : 22 * swing)); }
+  if (o.angI != null) ai = arm(-1, o.angI);
+  if (o.angD != null) ad = arm(1, o.angD);
   let p = '';
   p += `<line x1="0" y1="${f(hipY)}" x2="${f(pi[0])}" y2="${f(pi[1])}"/>`;
   p += `<line x1="0" y1="${f(hipY)}" x2="${f(pd[0])}" y2="${f(pd[1])}"/>`;
@@ -133,4 +135,24 @@ function etiquetaCaja(s, x, y, o = {}) {
   return `<g transform="translate(${f(x)},${f(y)}) rotate(${o.rot || 0}) scale(${f((o.k ?? 1) * 100) / 100})"><rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="14" fill="${o.fill || C.acento}" stroke="${C.tinta}" stroke-width="7"/>${txt(s, 0, (o.size || 46) * 0.35, { size: o.size || 46, w: 700, fill: o.tc || C.tinta })}</g>`;
 }
 
-if (typeof module !== 'undefined') module.exports = { C, W, H, CX, FONT, clamp, lerp, prog, eio, eout, back, pop, fade, rnd, f, rad, g, txt, linea, escala, trazo, monigote, arbol, nube, sol, duna, bocadillo, sello, flecha, panel, etiquetaCaja };
+// Bombilla del logo «Ahora entiendo» (filamento en forma de «!»). Origen = centro del cristal.
+function bombilla(x, y, s = 1, o = {}) {
+  const t = o.tinta || C.tinta;
+  let b = `<path d="M0 -230 C130 -230 215 -140 215 -20 C215 70 160 120 130 170 C115 195 110 215 110 240 H-110 C-110 215 -115 195 -130 170 C-160 120 -215 70 -215 -20 C-215 -140 -130 -230 0 -230 Z" fill="${o.fill || '#FFE38A'}" stroke="${t}" stroke-width="22" stroke-linejoin="round"/>`;
+  b += `<path d="M-120 -110 C-100 -170 -50 -195 -10 -198" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" opacity=".85"/>`;
+  b += `<path d="M0 -120 V40" stroke="${t}" stroke-width="40" stroke-linecap="round"/><circle cx="0" cy="110" r="24" fill="${t}"/>`;
+  b += `<rect x="-115" y="240" width="230" height="52" rx="18" fill="#B5B0A5" stroke="${t}" stroke-width="20"/><rect x="-100" y="292" width="200" height="46" rx="16" fill="#B5B0A5" stroke="${t}" stroke-width="20"/>`;
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s}) rotate(${o.rot || 0})" ${o.op != null ? `opacity="${o.op}"` : ''}>${b}</g>`;
+}
+// Tarjeta final del canal (último segundo). kf 0–1. Devuelve { svg, tapar } para usar como capa superior.
+function tarjetaFinal(kf, fondo = C.papel) {
+  if (kf <= 0) return '';
+  const k = back(clamp(kf)), glow = 1 + .06 * Math.sin(kf * 12);
+  let s = `<rect x="0" y="0" width="1080" height="1920" fill="${fondo}" opacity="${f(clamp(kf) * .95 * 100) / 100}"/>`;
+  s += `<g transform="translate(${CX},960) scale(${f(k * 100) / 100})">`;
+  s += `<circle cx="0" cy="-170" r="${f(150 * glow)}" fill="${C.acento}" opacity=".35"/>` + bombilla(0, -190, .42, { rot: -8 });
+  s += `<g transform="rotate(-3)"><rect x="-360" y="40" width="720" height="170" rx="40" fill="${C.acento}" stroke="${C.tinta}" stroke-width="10"/>` + txt('Ahora entiendo', 0, 152, { size: 84, w: 700 }) + `</g></g>`;
+  return s;
+}
+
+if (typeof module !== 'undefined') module.exports = { C, W, H, CX, FONT, clamp, lerp, prog, eio, eout, back, pop, fade, rnd, f, rad, g, txt, linea, escala, trazo, monigote, arbol, nube, sol, duna, bocadillo, sello, flecha, panel, etiquetaCaja, bombilla, tarjetaFinal };

@@ -23,7 +23,7 @@ Playwright y Chromium ya vienen instalados en el entorno. La fuente Fredoka est�
 
 ## Estilo A: reglas del kit (`motor/kit.js`)
 - Lienzo de 1080×1920 con `CX = 475` (centro de la zona segura). Zona de dibujo: x 40–910, y 560–1500. Subtítulos arriba.
-- `monigote({x, y, s, fase, mira, cara, brazos, venda, mochila, pierna, suela, rot})`: el origen está en los pies. Mide unos 410 px a escala 1. Para el móvil, usar **s ≥ 0,8** como protagonista.
+- `monigote({x, y, s, fase, mira, cara, brazos, angD, angI, venda, mochila, pierna, suela, rot})` (angD/angI: ángulo de cada brazo, 0 = abajo, 90 = horizontal, 180 = arriba): el origen está en los pies. Mide unos 410 px a escala 1. Para el móvil, usar **s ≥ 0,8** como protagonista.
 - Decorado: `arbol`, `nube`, `sol`, `duna`, `bocadillo`, `sello` («MITO»), `flecha`, `regla` (en escenas.js), `etiquetaCaja` (caja mostaza), `trazo(pts, k)` (camino que se dibuja poco a poco) y `panel`.
 - Movimiento: `prog`, `eio`, `eout`, `back`, `pop(T, t0)` para que algo aparezca con rebote al decirlo.
 - Lecciones del vídeo 001: los monigotes pequeños no se ven en el móvil; los decorados que pasan por detrás, mejor semitransparentes; en los mapas vistos desde arriba, el caminante es un punto mostaza «estás aquí» y sin texturas que parezcan ruido.
@@ -103,6 +103,8 @@ function monigote(o = {}) {
   else if (o.brazos === 'pensar') { ai = arm(-1, 28); ad = [26, headY + 40]; }
   else if (o.brazos === 'senalar') { ai = arm(-1, 25); ad = [mira >= 0 ? 125 : -125, shY - 30]; }
   else { ai = arm(-1, 25 - (fase == null ? 0 : 22 * swing)); ad = arm(1, 25 + (fase == null ? 0 : 22 * swing)); }
+  if (o.angI != null) ai = arm(-1, o.angI);
+  if (o.angD != null) ad = arm(1, o.angD);
   let p = '';
   p += `<line x1="0" y1="${f(hipY)}" x2="${f(pi[0])}" y2="${f(pi[1])}"/>`;
   p += `<line x1="0" y1="${f(hipY)}" x2="${f(pd[0])}" y2="${f(pd[1])}"/>`;
@@ -173,7 +175,27 @@ function etiquetaCaja(s, x, y, o = {}) {
   return `<g transform="translate(${f(x)},${f(y)}) rotate(${o.rot || 0}) scale(${f((o.k ?? 1) * 100) / 100})"><rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="14" fill="${o.fill || C.acento}" stroke="${C.tinta}" stroke-width="7"/>${txt(s, 0, (o.size || 46) * 0.35, { size: o.size || 46, w: 700, fill: o.tc || C.tinta })}</g>`;
 }
 
-if (typeof module !== 'undefined') module.exports = { C, W, H, CX, FONT, clamp, lerp, prog, eio, eout, back, pop, fade, rnd, f, rad, g, txt, linea, escala, trazo, monigote, arbol, nube, sol, duna, bocadillo, sello, flecha, panel, etiquetaCaja };
+// Bombilla del logo «Ahora entiendo» (filamento en forma de «!»). Origen = centro del cristal.
+function bombilla(x, y, s = 1, o = {}) {
+  const t = o.tinta || C.tinta;
+  let b = `<path d="M0 -230 C130 -230 215 -140 215 -20 C215 70 160 120 130 170 C115 195 110 215 110 240 H-110 C-110 215 -115 195 -130 170 C-160 120 -215 70 -215 -20 C-215 -140 -130 -230 0 -230 Z" fill="${o.fill || '#FFE38A'}" stroke="${t}" stroke-width="22" stroke-linejoin="round"/>`;
+  b += `<path d="M-120 -110 C-100 -170 -50 -195 -10 -198" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" opacity=".85"/>`;
+  b += `<path d="M0 -120 V40" stroke="${t}" stroke-width="40" stroke-linecap="round"/><circle cx="0" cy="110" r="24" fill="${t}"/>`;
+  b += `<rect x="-115" y="240" width="230" height="52" rx="18" fill="#B5B0A5" stroke="${t}" stroke-width="20"/><rect x="-100" y="292" width="200" height="46" rx="16" fill="#B5B0A5" stroke="${t}" stroke-width="20"/>`;
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s}) rotate(${o.rot || 0})" ${o.op != null ? `opacity="${o.op}"` : ''}>${b}</g>`;
+}
+// Tarjeta final del canal (último segundo). kf 0–1. Devuelve { svg, tapar } para usar como capa superior.
+function tarjetaFinal(kf, fondo = C.papel) {
+  if (kf <= 0) return '';
+  const k = back(clamp(kf)), glow = 1 + .06 * Math.sin(kf * 12);
+  let s = `<rect x="0" y="0" width="1080" height="1920" fill="${fondo}" opacity="${f(clamp(kf) * .95 * 100) / 100}"/>`;
+  s += `<g transform="translate(${CX},960) scale(${f(k * 100) / 100})">`;
+  s += `<circle cx="0" cy="-170" r="${f(150 * glow)}" fill="${C.acento}" opacity=".35"/>` + bombilla(0, -190, .42, { rot: -8 });
+  s += `<g transform="rotate(-3)"><rect x="-360" y="40" width="720" height="170" rx="40" fill="${C.acento}" stroke="${C.tinta}" stroke-width="10"/>` + txt('Ahora entiendo', 0, 152, { size: 84, w: 700 }) + `</g></g>`;
+  return s;
+}
+
+if (typeof module !== 'undefined') module.exports = { C, W, H, CX, FONT, clamp, lerp, prog, eio, eout, back, pop, fade, rnd, f, rad, g, txt, linea, escala, trazo, monigote, arbol, nube, sol, duna, bocadillo, sello, flecha, panel, etiquetaCaja, bombilla, tarjetaFinal };
 ```
 
 ## `motor/kit-plano.js`
@@ -1719,6 +1741,510 @@ function SFX(tc, TI, tramos) {
 if (typeof module !== 'undefined') module.exports = { ESCENAS, SFX };
 ```
 
+## `videos/005-brazo-solo/escenas.js`
+```javascript
+// Vídeo 005 — Tu brazo se va a levantar solo (fenómeno de Kohnstamm). Estilo A, serie «Dos personas, un hábito».
+// Zona de dibujo: x 40–910, y 560–1500.
+
+const PX = 40, PY = 560, PW = 870, PH = 940;
+const IZQ = { x: 40, w: 425, c: 252 }, DER = { x: 485, w: 425, c: 697 };
+const ent = u => eout(prog(u, 0, .35));
+const sc = k => f(Math.max(.001, k) * 100) / 100;
+function clip(id, x, y, w, h) { return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="34"/></clipPath>`; }
+function separador() { return `<line x1="475" y1="${PY + 30}" x2="475" y2="${PY + PH - 30}" stroke="${C.tinta}" stroke-width="6" stroke-dasharray="18 14"/>`; }
+function marco(x1, x2, ytop, ybot) {   // marco de puerta
+  return `<g fill="${C.grisC}" stroke="${C.tinta}" stroke-width="8" stroke-linejoin="round"><rect x="${x1 - 40}" y="${ytop}" width="40" height="${ybot - ytop}"/><rect x="${x2}" y="${ytop}" width="40" height="${ybot - ytop}"/><rect x="${x1 - 40}" y="${ytop - 40}" width="${x2 - x1 + 80}" height="40"/></g>`;
+}
+function globo(x, y, k, u) {   // globo atado a (x, y)
+  if (k <= 0) return '';
+  const gx = x + 30 * Math.sin(u * 1.3), gy = y - 230 * k;
+  return `<path d="M${f(x)} ${f(y)} Q${f(x + 20)} ${f((y + gy) / 2)} ${f(gx)} ${f(gy + 60)}" fill="none" stroke="${C.tinta}" stroke-width="4"/><ellipse cx="${f(gx)}" cy="${f(gy)}" rx="${f(52 * k)}" ry="${f(62 * k)}" fill="${C.rojo}" stroke="${C.tinta}" stroke-width="6"/><path d="M${f(gx - 16)} ${f(gy - 30)} q8 -12 20 -14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>`;
+}
+function reloj(x, y, r, k, n) {   // temporizador circular con número
+  const a = 2 * Math.PI * clamp(k), x2 = x + r * Math.sin(a), y2 = y - r * Math.cos(a);
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="8"/>` + (k > 0 ? `<path d="M${x} ${y} L${x} ${y - r} A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${f(x2)} ${f(y2)} Z" fill="${C.acento}"/>` : '') + `<circle cx="${x}" cy="${y}" r="${r * .62}" fill="${C.blanco}"/>` + txt(n, x, y + r * .22, { size: r * .62, w: 700 });
+}
+function cerebroA(x, y, s = 1) {
+  return `<g transform="translate(${x},${y}) scale(${s})" stroke="${C.tinta}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-62 10 C-80 -30 -50 -70 -10 -62 C10 -84 60 -70 62 -36 C84 -20 76 22 50 30 C40 56 -10 60 -24 40 C-50 50 -72 34 -62 10 Z" fill="#F7C6C0"/><path d="M-30 -30 q14 10 4 26 M12 -46 q-6 18 10 26 M30 0 q-20 6 -14 26 M-40 14 q16 -8 26 6" fill="none" stroke-width="5"/></g>`;
+}
+
+const ESCENAS = {
+  // 1 · Gancho: el que empujó levanta el brazo solo; el otro, nada.
+  s1(u, T, tc) {
+    const tB = tc('no ha empujado');
+    let s = `<defs>${clip('ci', IZQ.x, PY, IZQ.w, PH)}${clip('cd', DER.x, PY, DER.w, PH)}</defs>`;
+    const sube = eio(prog(u, .3, 2.6));
+    s += `<g clip-path="url(#ci)">${panel(IZQ.x, PY, IZQ.w, PH, '#EFE8D6')}${linea(IZQ.x, 1430, IZQ.x + IZQ.w, 1430, { w: 7 })}`;
+    s += monigote({ x: IZQ.c - 30, y: 1430, s: 1.05, angD: lerp(15, 95, sube), cara: sube > .5 ? 'sorpresa' : null });
+    s += globo(IZQ.c - 30 + 112 * 1.05 * Math.sin(rad(lerp(15, 95, sube))), 1430 - (130 + 132 - 22) * 1.05 + 112 * 1.05 * Math.cos(rad(lerp(15, 95, sube))), clamp(sube * 1.3) * .8, u);
+    s += '</g>';
+    s += `<g clip-path="url(#cd)">${panel(DER.x, PY, DER.w, PH, '#E2DFD9')}${linea(DER.x, 1430, DER.x + DER.w, 1430, { w: 7 })}${monigote({ x: DER.c, y: 1430, s: 1.05, cara: T > tB ? 'duda' : null })}</g>`;
+    s += separador();
+    s += etiquetaCaja('EMPUJÓ 30 s', IZQ.c, 650, { size: 40 }) + etiquetaCaja('NO EMPUJÓ', DER.c, 650, { size: 40, fill: C.grisC });
+    return `<g opacity="${ent(u + 1)}">${s}</g>`;
+  },
+
+  // 2 · Instrucciones: empuja el marco 30 s, sal, y el brazo sube solo.
+  s2(u, T, tc) {
+    const tPu = tc('puerta'), tDo = tc('dorso'), tFu = tc('Fuerte'), t30 = tc('30 segundos'), tSal = tc('Ahora *sal*'.replace(/\*/g, '')), tMi = tc('y *mira*'.replace(/\*/g, '')), tSu = tc('Sube'), tGl = tc('globo'), tPr = tc('primera'), tMa = tc('más de rato');
+    let s = panel(PX, PY, PW, PH);
+    s += linea(PX + 40, 1440, PX + PW - 40, 1440, { w: 7 });
+    s += marco(250, 690, 740, 1440);
+    // fases: empujar (hasta tSal), salir (tSal..tMi), subir (desde tMi)
+    const sale = eio(prog(T, tSal, tSal + .9));
+    const x = lerp(582, 770, sale);
+    const empuja = T < tSal + .1;
+    const sube = eio(prog(T, tMi + .2, tSu + 1.4));
+    const ang = empuja ? 88 : lerp(12, 100, sube);
+    s += monigote({ x, y: 1440, s: 1.1, angD: ang, cara: sube > .4 ? 'sorpresa' : (empuja && T > tFu ? 'duda' : null), relleno: C.papel });
+    if (empuja && T > tDo - .2) {
+      const k = pop(T, tDo - .1);
+      for (let i = 0; i < 3; i++) s += flecha(640, 1140 + i * 30, 682 + 6 * Math.abs(Math.sin(u * 20)), 1140 + i * 30, { w: 7, h: 18, c: C.rojo, op: k });
+    }
+    if (T > t30 - .2 && T < tSal + .4) { const k = prog(T, t30 - .1, tSal - .1); s += g(reloj(0, 0, 90, k, String(Math.round(k * 30))), `translate(160,${700}) scale(${sc(pop(T, t30 - .2))})`); }
+    if (T > tSu - .3) s += globo(x + 112 * 1.1 * Math.sin(rad(ang)), 1440 - 240 * 1.1 + 112 * 1.1 * Math.cos(rad(ang)), pop(T, tGl - .1) * .9, u);
+    if (T > tSu && T < tPr - .1) for (let i = 0; i < 3; i++) s += flecha(x + 200, 1250 - i * 30, x + 200, 1180 - i * 30, { w: 6, h: 16, op: .5 + .5 * Math.sin(u * 6 + i) });
+    if (T > tPr - .1) s += etiquetaCaja('¿no sube? → empuja más', 475, 680, { k: pop(T, tMa - .2), size: 40 });
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 3 · Nombre: fenómeno de Kohnstamm (1915).
+  s3(u, T, tc) {
+    const tK = tc('Kohnstamm'), tN = tc('neurólogo'), t15 = tc('1915');
+    let s = panel(PX, PY, PW, PH);
+    let c = `<rect x="-320" y="-200" width="640" height="400" rx="20" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="8"/>` + txt('FENÓMENO DE', 0, -110, { size: 46, w: 600 }) + txt('KOHNSTAMM', 0, -30, { size: 86, w: 700 });
+    if (T > t15 - .1) c += etiquetaCaja('1915', 0, 100, { k: pop(T, t15), size: 64, rot: -3 });
+    s += g(c, `translate(475,880) scale(${sc(pop(u, .1))}) rotate(-2)`);
+    if (T > tN - .2) { s += monigote({ x: 300, y: 1450, s: .85, brazos: 'senalar', mira: 1, cara: 'feliz', op: pop(T, tN - .1) }); s += `<circle cx="318" cy="1112" r="17" fill="none" stroke="${C.tinta}" stroke-width="5" opacity="${pop(T, tN)}"/>`; s += txt('neurólogo alemán', 640, 1330, { size: 42, w: 600, fill: C.gris, op: pop(T, tN + .1) }); }
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 4 · Tú paras, el músculo sigue.
+  s4(u, T, tc) {
+    const tEm = tc('empujando'), tPC = tc('por su cuenta'), tPa = tc('ya hayas parado');
+    let s = panel(PX, PY, PW, PH);
+    // izquierda: cerebro con interruptor
+    s += cerebroA(250, 900, 1.6);
+    const off = T > tPa - .3;
+    s += `<g transform="translate(250,1120)"><rect x="-80" y="-40" width="160" height="80" rx="40" fill="${off ? C.grisC : C.acento}" stroke="${C.tinta}" stroke-width="7"/><circle cx="${off ? -38 : 38}" cy="0" r="30" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="6"/></g>` + txt(off ? 'TÚ: PARAS' : 'TÚ: EMPUJAS', 250, 1220, { size: 40, w: 700 });
+    // derecha: brazo con músculo que sigue tirando
+    const pulso = .5 + .5 * Math.sin(u * 7);
+    s += `<g transform="translate(680,1000)"><path d="M-60 -200 Q-110 0 -60 260 H60 Q110 0 60 -200 Z" fill="${C.papel}" stroke="${C.tinta}" stroke-width="8"/><ellipse cx="0" cy="-20" rx="${f(48 + 10 * pulso * (T > tEm ? 1 : 0))}" ry="120" fill="${C.rojo}" opacity=".85" stroke="${C.tinta}" stroke-width="6"/></g>`;
+    if (T > tPC - .1) { for (let i = 0; i < 3; i++) s += `<path d="M${770 + i * 14} ${930 + i * 50} l26 -14" stroke="${C.tinta}" stroke-width="6" stroke-linecap="round" opacity="${f((.4 + .6 * pulso) * 100) / 100}"/>`; s += etiquetaCaja('SIGUE', 680, 1380, { k: pop(T, tPC), size: 50 }); }
+    s += linea(475, 700, 475, 1420, { w: 5, dash: '14 12' });
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 5 · Analogía: bajar del barco y seguir notando el balanceo.
+  s5(u, T, tc) {
+    const tBa = tc('barco'), tBl = tc('balanceo');
+    let s = panel(PX, PY, PW, PH);
+    s += `<path d="M40 1250 q60 -30 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 V1500 H40 Z" fill="#BFD9F2" stroke="${C.tinta}" stroke-width="6"/>`;
+    const bob = 18 * Math.sin(u * 2.2);
+    s += `<g transform="translate(250,${f(1230 + bob)}) rotate(${f(4 * Math.sin(u * 2.2))})"><path d="M-180 0 H180 L130 80 H-130 Z" fill="${C.acento}" stroke="${C.tinta}" stroke-width="8"/><line x1="0" y1="0" x2="0" y2="-260" stroke="${C.tinta}" stroke-width="8"/><path d="M0 -250 L120 -60 H0 Z" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="7"/></g>`;
+    s += `<rect x="500" y="1200" width="410" height="300" fill="${C.grisC}" stroke="${C.tinta}" stroke-width="7"/>`;
+    const sw = T > tBl - .2 ? 7 * Math.sin(u * 2.2) : 0;
+    s += monigote({ x: 700, y: 1200, s: 1.0, rot: sw, cara: T > tBl ? 'duda' : 'feliz' });
+    if (T > tBl - .2) for (let i = 0; i < 2; i++) s += `<path d="M${600 + i * 200} ${800} q20 -20 40 0 t40 0" fill="none" stroke="${C.tinta}" stroke-width="6" stroke-linecap="round" opacity="${pop(T, tBl)}"/>`;
+    if (T > tBa - .1) s += etiquetaCaja('TIERRA FIRME', 705, 1460, { k: pop(T, tBa + .3), size: 38, fill: C.blanco });
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 6 · Se siente ligero: el cerebro no dio la orden.
+  s6(u, T, tc) {
+    const tLi = tc('ligero'), tCe = tc('Tu *cerebro*'.replace(/\*/g, '')), tOr = tc('no ha dado'), tHT = tc('haces tú');
+    let s = panel(PX, PY, PW, PH);
+    s += linea(PX + 40, 1440, PX + PW - 40, 1440, { w: 7 });
+    const ang = 95 + 6 * Math.sin(u * 1.5);
+    s += monigote({ x: 330, y: 1440, s: 1.15, angD: ang, cara: 'sorpresa' });
+    const hx = 330 + 112 * 1.15 * Math.sin(rad(ang)), hy = 1440 - 240 * 1.15 + 112 * 1.15 * Math.cos(rad(ang));
+    if (T > tLi - .2) { const k = pop(T, tLi); s += `<g transform="translate(${f(hx + 60)},${f(hy - 90 - 10 * Math.sin(u * 2))}) rotate(-30) scale(${sc(k)})"><path d="M0 -70 Q40 0 0 70 Q-40 0 0 -70 Z" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="6"/><line x1="0" y1="-60" x2="0" y2="90" stroke="${C.tinta}" stroke-width="5"/></g>`; }
+    if (T > tCe - .2) {
+      s += cerebroA(700, 820, 1.4 * pop(T, tCe - .1));
+      if (T > tOr - .1) s += g(`<rect x="-80" y="-50" width="160" height="100" rx="8" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="6"/><path d="M-80 -50 L0 10 L80 -50" fill="none" stroke="${C.tinta}" stroke-width="6"/>` + linea(-100, -70, 100, 70, { c: C.rojo, w: 12 }), `translate(700,1050) scale(${sc(pop(T, tOr))})`);
+    }
+    if (T > tHT - .1) s += bocadillo(700, 1270, 360, 110, txt('¿Esto lo hago yo?', 0, 16, { size: 42, w: 700 }), { k: pop(T, tHT) });
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 7 · Si intentas bajarlo, algo empuja. Todavía se discute por qué.
+  s7(u, T, tc) {
+    const tBa = tc('bajarlo'), tEm = tc('empujara'), tDi = tc('discute');
+    let s = panel(PX, PY, PW, PH);
+    s += linea(PX + 40, 1440, PX + PW - 40, 1440, { w: 7 });
+    const lucha = T > tBa ? 6 * Math.sin(u * 14) : 0;
+    s += monigote({ x: 420, y: 1440, s: 1.2, angD: 80 + lucha, angI: -55, cara: 'duda' });
+    if (T > tBa - .1) s += flecha(620, 1000, 620, 1110, { w: 10, h: 26, c: C.tinta, op: pop(T, tBa) });
+    if (T > tEm - .1) for (let i = 0; i < 3; i++) s += flecha(680 + i * 40, 1150, 680 + i * 40, 1000 - 20 * Math.sin(u * 8 + i), { w: 8, h: 22, c: C.rojo, op: pop(T, tEm) });
+    if (T > tDi - .2) s += sello(475, 760, 'MISTERIO', prog(T, tDi - .1, tDi + .2), C.tinta, -6);
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 8 · Llamada a comentar y cierre.
+  s8(u, T, tc, esc) {
+    const tFin = esc.b - 1.2;
+    let s = panel(PX, PY, PW, PH);
+    s += monigote({ x: 300, y: 1440, s: 1.1, angD: 100 + 5 * Math.sin(u * 2), cara: 'feliz' }) + globo(300 + 112 * 1.1, 1440 - 240 * 1.1 - 10, .9, u);
+    s += bocadillo(650, 1000, 400, 220, txt('💬', 0, 20, { size: 110 }), { k: pop(u, .2) });
+    s += tarjetaFinal(prog(T, tFin, tFin + .4));
+    return { svg: `<g opacity="${ent(u)}">${s}</g>`, sinSubs: T > tFin + .2 };
+  },
+};
+
+ESCENAS.portada = function () {
+  let s = `<defs>${clip('pi', IZQ.x, 640, IZQ.w, 860)}${clip('pd', DER.x, 640, DER.w, 860)}</defs>`;
+  s += `<g clip-path="url(#pi)">${panel(IZQ.x, 640, IZQ.w, 860, '#EFE8D6')}${linea(IZQ.x, 1430, IZQ.x + IZQ.w, 1430, { w: 7 })}${monigote({ x: IZQ.c - 30, y: 1430, s: 1.05, angD: 100, cara: 'sorpresa' })}${globo(IZQ.c - 30 + 116, 1430 - 252 - 20, .8, 0)}</g>`;
+  s += `<g clip-path="url(#pd)">${panel(DER.x, 640, DER.w, 860, '#E2DFD9')}${linea(DER.x, 1430, DER.x + DER.w, 1430, { w: 7 })}${monigote({ x: DER.c, y: 1430, s: 1.05, cara: 'duda' })}</g>` + separador();
+  s += txt('Tu brazo se va a', CX, 330, { size: 90, w: 700 }) + etiquetaCaja('LEVANTAR SOLO', CX, 450, { size: 96, rot: -3 });
+  return { svg: s, sinSubs: true };
+};
+
+function SFX(tc, TI, tramos) {
+  const e = [], add = (t, tipo, vol = 1) => e.push({ t: +t.toFixed(3), tipo, vol });
+  tramos.slice(1).forEach(x => add(x.a + .02, 'whoosh', .5));
+  add(.3, 'estira', .6); add(tc('no ha empujado'), 'tic', .6);
+  add(tc('dorso'), 'golpe', .5); add(tc('30 segundos'), 'contador', .6); add(tc('Ahora sal'), 'whoosh', .5); add(tc('Sube'), 'estira', .7); add(tc('globo'), 'pop', .7); add(tc('más de rato'), 'pop', .5);
+  add(tc('Kohnstamm'), 'golpe', .6); add(tc('1915'), 'pop', .6);
+  add(tc('ya hayas parado'), 'tic', .8); add(tc('por su cuenta'), 'pop', .6);
+  add(tc('barco'), 'whoosh', .4); add(tc('balanceo'), 'estira', .4);
+  add(tc('ligero'), 'brillo', .6); add(tc('no ha dado'), 'tic', .6); add(tc('haces tú'), 'pop', .7);
+  add(tc('bajarlo'), 'golpe', .5); add(tc('empujara'), 'estira', .5); add(tc('discute'), 'sello', .9);
+  add(tramos[tramos.length - 1].b - 1.2, 'cierre', .8);
+  return e.sort((a, b) => a.t - b.t);
+}
+if (typeof module !== 'undefined') module.exports = { ESCENAS, SFX };
+```
+
+## `videos/006-tostada/escenas.js`
+```javascript
+// Vídeo 006 — ¿Por qué la tostada cae del lado de la mantequilla? Estilo A.
+// Zona de dibujo: x 40–910, y 560–1500.
+
+const PX = 40, PY = 560, PW = 870, PH = 940;
+const ent = u => eout(prog(u, 0, .35));
+const sc = k => f(Math.max(.001, k) * 100) / 100;
+const PAN = '#E9B872', MANT = '#FFE066', SUELO = 1440;
+
+function tostada(x, y, ang, s = 1) {   // centro (x, y); la mantequilla está «arriba» con ang = 0
+  return `<g transform="translate(${f(x)},${f(y)}) rotate(${f(ang)}) scale(${s})"><rect x="-80" y="-14" width="160" height="34" rx="12" fill="${PAN}" stroke="${C.tinta}" stroke-width="6"/><rect x="-70" y="-24" width="140" height="14" rx="7" fill="${MANT}" stroke="${C.tinta}" stroke-width="5"/></g>`;
+}
+function mesa(x, ytop, w, h) {   // mesa de lado: (x, ytop) = esquina izquierda del tablero
+  return `<g stroke="${C.tinta}" stroke-width="8" stroke-linejoin="round"><rect x="${x}" y="${ytop}" width="${w}" height="26" rx="6" fill="${C.grisM}"/><rect x="${x + 20}" y="${ytop + 26}" width="24" height="${h - 26}" fill="${C.grisC}"/><rect x="${x + w - 44}" y="${ytop + 26}" width="24" height="${h - 26}" fill="${C.grisC}"/></g>`;
+}
+// Caída desde el borde (bx, by) hasta el suelo: p 0–1. vueltas = media vuelta (0.5) o una entera (1)
+function caida(bx, by, ysuelo, p, vueltas = .5) {
+  const q = clamp(p), y = lerp(by - 20, ysuelo - 20, q * q), x = bx + 60 * q, ang = 360 * vueltas * Math.min(1, q * 1.02);
+  return { x, y, ang };
+}
+function plaf(x, y, k) { return k <= 0 ? '' : `<path transform="translate(${f(x)},${f(y)}) scale(${sc(k)})" d="M-120 0 q20 -30 40 -6 q10 -40 40 -10 q30 -30 40 6 q30 -10 40 10 Z" fill="${MANT}" stroke="${C.tinta}" stroke-width="5"/>`; }
+function trofeoA(x, y, s) { return `<g transform="translate(${x},${y}) scale(${s})" stroke="${C.tinta}" stroke-width="7" stroke-linejoin="round"><path d="M-90 -150 H90 V-80 Q90 10 0 20 Q-90 10 -90 -80 Z" fill="${C.acento}"/><path d="M-90 -130 Q-150 -130 -140 -80 Q-130 -40 -80 -40 M90 -130 Q150 -130 140 -80 Q130 -40 80 -40" fill="none"/><rect x="-18" y="20" width="36" height="60" fill="${C.acento}"/><rect x="-70" y="80" width="140" height="40" rx="8" fill="${C.grisM}"/>${txt('Ig', 0, -60, { size: 56, w: 700 })}</g>`; }
+
+const ESCENAS = {
+  // 1 · Gancho: la tostada cae boca abajo. No es mala suerte: es física.
+  s1(u, T, tc) {
+    const tMS = tc('mala suerte'), tFi = tc('física');
+    let s = panel(PX, PY, PW, PH) + linea(PX + 30, SUELO, PX + PW - 30, SUELO, { w: 7 });
+    s += mesa(120, 1180, 420, 260);
+    const per = 2.2, ph = (u % per) / per, p = prog(ph, .15, .55);
+    s += plaf(600, SUELO - 4, ph > .55 ? 1 : 0);
+    if (ph < .15) s += tostada(470 + 60 * (ph / .15), 1164, 0);
+    else { const c = caida(540, 1180, SUELO, p, .5); s += tostada(c.x, Math.min(c.y, SUELO - 22), c.ang); }
+    if (T > tMS - .1) s += g(`<path d="M-60 40 q-20 -60 10 -90 l10 -40 l20 30 h40 l20 -30 l10 40 q30 30 10 90 Z" fill="${C.tinta}"/><circle cx="-14" cy="-20" r="9" fill="${C.acento}"/><circle cx="26" cy="-20" r="9" fill="${C.acento}"/>` + linea(-90, -90, 110, 80, { c: C.rojo, w: 14 }), `translate(300,800) scale(${sc(pop(T, tMS))})`);
+    if (T > tFi - .1) s += etiquetaCaja('FÍSICA', 680, 800, { k: pop(T, tFi), size: 70, rot: -4 });
+    return `<g opacity="${ent(u + 1)}">${s}</g>`;
+  },
+
+  // 2 · Se resbala del borde, gira mientras cae: da tiempo a media vuelta.
+  s2(u, T, tc) {
+    const tBo = tc('borde'), tGi = tc('girar'), tMe = tc('mesa'), tMV = tc('media vuelta'), tBA = tc('boca abajo');
+    let s = panel(PX, PY, PW, PH) + linea(PX + 30, SUELO, PX + PW - 30, SUELO, { w: 7 });
+    s += mesa(60, 900, 420, 540);
+    // fotos fijas de la caída (estela) que se van revelando
+    const n = 6, rev = prog(T, tGi - .2, tMV + .3);
+    for (let i = 0; i < n; i++) { const p = i / (n - 1); if (rev * n > i) { const c = caida(480, 900, SUELO, p, .5); s += `<g opacity="${i === Math.min(n - 1, Math.floor(rev * n)) ? 1 : .35}">${tostada(c.x + 40 * p, Math.min(c.y, SUELO - 22), c.ang, .9)}</g>`; } }
+    if (rev === 0) s += tostada(440 + 30 * eio(prog(T, tBo - .3, tBo + .4)), 884, 0, .9);
+    if (T > tGi - .1) s += `<path d="M640 1000 A110 110 0 1 1 640 1220" fill="none" stroke="${C.rojo}" stroke-width="9" stroke-dasharray="14 10" opacity="${pop(T, tGi)}"/>` + flecha(660, 1205, 640, 1222, { c: C.rojo, w: 9, h: 22 });
+    if (T > tMe - .1) s += cota2(40, 900, SUELO, 'mesa', pop(T, tMe));
+    if (T > tMV - .1) s += etiquetaCaja('½ vuelta', 760, 900, { k: pop(T, tMV), size: 60, rot: -4 });
+    if (T > tBA - .1) s += plaf(640, SUELO - 4, pop(T, tBA));
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 3 · Analogía: saltar de un trampolín demasiado bajo.
+  s3(u, T, tc) {
+    const tTr = tc('trampolín'), tVo = tc('voltereta'), tNo = tc('no a terminarla');
+    let s = panel(PX, PY, PW, PH);
+    s += `<rect x="40" y="1320" width="870" height="180" fill="#BFD9F2" stroke="${C.tinta}" stroke-width="6"/>`;
+    s += `<rect x="60" y="1150" width="60" height="170" fill="${C.grisC}" stroke="${C.tinta}" stroke-width="7"/><rect x="60" y="1130" width="320" height="22" rx="8" fill="${C.acento}" stroke="${C.tinta}" stroke-width="7"/>`;
+    const p = eio(prog(T, tVo - .6, tNo + .2));
+    const x = lerp(340, 640, p), y = lerp(1130, 1300, p * p) - 160 * Math.sin(Math.PI * Math.min(1, p * 1.1)) * .6, ang = -95 * p;
+    s += monigote({ x, y, s: .7, rot: ang, brazos: 'arriba', cara: p > .9 ? 'sorpresa' : 'feliz' });
+    if (p >= 1) s += `<g transform="translate(640,1320)">${[0, 1, 2, 3].map(i => `<path d="M${-60 + i * 40} 0 q-10 -40 ${10 + i * 5} -70" fill="none" stroke="${C.tinta}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>` + etiquetaCaja('¡PLAF!', 760, 1000, { k: pop(T, tNo + .2), size: 60, rot: 5 });
+    if (T > tTr - .1) s += etiquetaCaja('demasiado bajo', 250, 1250, { k: pop(T, tTr + .3), size: 42, fill: C.grisC });
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 4 · Matthews 1995, Ig Nobel. Mil escolares, casi 10.000 tostadas: 62 % boca abajo.
+  s4(u, T, tc) {
+    const t95 = tc('1995'), tRM = tc('Robert Matthews'), tIg = tc('Ig Nobel'), tCo = tc('comprobó'), tMi = tc('mil escolares'), tTo = tc('10.000'), t62 = tc('62');
+    let s = panel(PX, PY, PW, PH);
+    const fase2 = eio(prog(T, tCo - .3, tCo + .2));
+    if (fase2 < 1) {
+      let a = '';
+      a += g(`<rect x="-300" y="-150" width="600" height="300" rx="20" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="8"/>` + txt('Robert Matthews', 0, -40, { size: 64, w: 700 }) + txt('físico', 0, 20, { size: 40, w: 500, fill: C.gris }) + etiquetaCaja('1995', 0, 95, { size: 56, k: pop(T, t95) }), `translate(475,820) scale(${sc(pop(u, .05))})`);
+      if (T > tIg - .2) a += trofeoA(475, 1300, 1.3 * pop(T, tIg - .1));
+      s += `<g opacity="${f((1 - fase2) * 100) / 100}">${a}</g>`;
+    }
+    if (fase2 > 0) {
+      let b = '';
+      const kn = prog(T, tMi - .3, tTo + .3);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) { const i = r * 6 + c; if (kn * 18 > i) b += monigote({ x: 110 + c * 140, y: 900 + r * 190, s: .38, brazos: 'arriba', cara: 'feliz' }) + tostada(110 + c * 140 + 30, 900 + r * 190 - 190 + 40 * ((u * 2 + i * .3) % 1), ((u * 300 + i * 40) % 360), .35); }
+      if (T > tTo - .1) { const n = Math.round(10000 * eout(prog(T, tTo, tTo + .8))); b += etiquetaCaja('≈ ' + n.toLocaleString('es-ES').replace(/,/g, '.') + ' tostadas', 475, 680, { size: 50, k: pop(T, tTo) }); }
+      if (T > t62 - .2) {
+        const k = eout(prog(T, t62 - .1, t62 + .6));
+        b = `<g opacity=".15">${b}</g>`;
+        b += `<rect x="140" y="1100" width="670" height="110" rx="18" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="7"/><rect x="146" y="1106" width="${f(658 * .62 * k)}" height="98" rx="14" fill="${MANT}"/>` + txt('62 %', 145 + 658 * .31, 1178, { size: 56, w: 700, op: k }) + txt('38 %', 145 + 658 * .81, 1178, { size: 46, w: 600, fill: C.gris, op: k });
+        b += txt('boca abajo', 145 + 658 * .31, 1270, { size: 40, w: 600, op: k }) + txt('boca arriba', 145 + 658 * .81, 1270, { size: 36, w: 500, fill: C.gris, op: k });
+      }
+      s += `<g opacity="${f(fase2 * 100) / 100}">${b}</g>`;
+    }
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 5 · Con una mesa de más de 3 metros caería bien.
+  s5(u, T, tc) {
+    const t3 = tc('3 metros'), tGi = tc('gigantes');
+    let s = panel(PX, PY, PW, PH) + linea(PX + 30, SUELO, PX + PW - 30, SUELO, { w: 7 });
+    s += mesa(80, 700, 300, 740);
+    s += monigote({ x: 520, y: SUELO, s: .62, cara: 'sorpresa' });
+    const per = 2.6, ph = (u % per) / per, p = prog(ph, .1, .7);
+    const c = caida(380, 700, SUELO, p, 1);
+    s += tostada(c.x + 160 * p, Math.min(c.y, SUELO - 22), c.ang, .8);
+    if (ph > .7) s += etiquetaCaja('✓ BIEN', 640, 1300, { size: 46 });
+    if (T > t3 - .1) s += cota2(40, 700, SUELO, '3 m', pop(T, t3));
+    if (T > tGi - .1) s += etiquetaCaja('MESA PARA GIGANTES', 560, 660, { k: pop(T, tGi), size: 42, rot: -3 });
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 6 · Las mesas miden lo que miden porque nosotros medimos lo que medimos. Cierre.
+  s6(u, T, tc, esc) {
+    const tNo = tc('porque *nosotros*'.replace(/\*/g, '')), tMA = tc('más altos'), tCa = tc('caída'), tMal = tc('cae *mal*'.replace(/\*/g, '')), tAl = tc('altura'), tFin = esc.b - 1.3;
+    let s = panel(PX, PY, PW, PH) + linea(PX + 30, SUELO, PX + PW - 30, SUELO, { w: 7 });
+    const alto = eio(prog(T, tMA - .2, tMA + .6)) * (1 - eio(prog(T, tMal - .4, tMal)));
+    s += mesa(60, 1180, 220, 260);
+    const caer = eio(prog(T, tCa - .3, tCa + .4)) * (1 - eio(prog(T, tMal - .4, tMal)));
+    s += monigote({ x: 380, y: SUELO, s: 1.05 + .35 * alto, rot: 70 * caer, cara: caer > .5 ? 'sorpresa' : 'feliz' });
+    if (caer > .9) for (let i = 0; i < 3; i++) { const a = u * 4 + i * 2.1; s += `<text x="${f(860 + 40 * Math.cos(a))}" y="${f(1360 + 20 * Math.sin(a))}" font-size="40" text-anchor="middle">⭐</text>`; }
+    if (T > tNo - .1 && alto < .1) s += cota2(310, 1180, SUELO, 'mesa', pop(T, tNo)) + cota2(560, 1440 - 410 * 1.05, SUELO, 'tú', pop(T, tNo + .2));
+    if (T > tMal - .1) { s += tostada(200, SUELO - 22, 180, .8) + plaf(200, SUELO - 4, 1); s += flecha(560, 900, 430, 980, { w: 9, h: 24, op: pop(T, tAl) }); if (T > tAl - .1) s += etiquetaCaja('TU ALTURA', 640, 860, { k: pop(T, tAl), size: 56, rot: -4 }); }
+    s += tarjetaFinal(prog(T, tFin, tFin + .4));
+    return { svg: `<g opacity="${ent(u)}">${s}</g>`, sinSubs: T > tFin + .2 };
+  },
+};
+function cota2(x, y1, y2, s, k) {
+  if (k <= 0) return '';
+  return `<g opacity="${f(clamp(k) * 100) / 100}">` + linea(x, y1, x, y2, { c: C.rojo, w: 5 }) + linea(x - 16, y1, x + 16, y1, { c: C.rojo, w: 5 }) + linea(x - 16, y2, x + 16, y2, { c: C.rojo, w: 5 }) + `</g>` + etiquetaCaja(s, x + (x > 475 ? -10 : 10), (y1 + y2) / 2, { k, size: 38, fill: C.blanco, rot: -90 });
+}
+
+ESCENAS.portada = function () {
+  let s = panel(PX, 640, PW, 860) + linea(PX + 30, SUELO, PX + PW - 30, SUELO, { w: 7 });
+  s += mesa(100, 1180, 420, 260);
+  for (let i = 0; i < 5; i++) { const p = i / 4, c = caida(520, 1180, SUELO, p, .5); s += `<g opacity="${i === 4 ? 1 : .3}">${tostada(c.x + 40 * p, Math.min(c.y, SUELO - 22), c.ang, .9)}</g>`; }
+  s += plaf(640, SUELO - 4, 1);
+  s += txt('¿Por qué cae siempre', CX, 320, { size: 84, w: 700 }) + txt('del lado de la', CX, 430, { size: 84, w: 700 }) + etiquetaCaja('MANTEQUILLA?', CX, 550, { size: 96, rot: -3 });
+  return { svg: s, sinSubs: true };
+};
+
+function SFX(tc, TI, tramos) {
+  const e = [], add = (t, tipo, vol = 1) => e.push({ t: +t.toFixed(3), tipo, vol });
+  tramos.slice(1).forEach(x => add(x.a + .02, 'whoosh', .5));
+  for (let t = 0; t < tramos[0].b; t += 2.2) add(t + .55 * 2.2, 'gota', .7);
+  add(tc('mala suerte'), 'pop', .6); add(tc('física'), 'golpe', .7);
+  add(tc('girar'), 'whoosh', .5); add(tc('media vuelta'), 'pop', .7); add(tc('boca abajo'), 'gota', .8);
+  add(tc('voltereta'), 'whoosh', .5); add(tc('no a terminarla') + .2, 'golpe', .8);
+  add(tc('1995'), 'pop', .6); add(tc('Ig Nobel'), 'ding', .7); add(tc('mil escolares'), 'pop', .5); add(tc('10.000'), 'contador', .7); add(tc('62'), 'brillo', .7);
+  add(tc('3 metros'), 'estira', .6); add(tc('gigantes'), 'pop', .6);
+  add(tc('más altos'), 'estira', .6); add(tc('caída'), 'golpe', .8); add(tc('cae mal'), 'gota', .7); add(tc('altura'), 'pop', .7);
+  add(tramos[tramos.length - 1].b - 1.3, 'cierre', .8);
+  return e.sort((a, b) => a.t - b.t);
+}
+if (typeof module !== 'undefined') module.exports = { ESCENAS, SFX };
+```
+
+## `videos/007-leer-en-voz-alta/escenas.js`
+```javascript
+// Vídeo 007 — Leer en voz alta (efecto de producción). Estilo A, serie «Dos personas, un hábito».
+// Zona de dibujo: x 40–910, y 560–1500.
+
+const PX = 40, PY = 560, PW = 870, PH = 940;
+const IZQ = { x: 40, w: 425, c: 252 }, DER = { x: 485, w: 425, c: 697 };
+const ent = u => eout(prog(u, 0, .35));
+const sc = k => f(Math.max(.001, k) * 100) / 100;
+const SUB = '#FFE066';
+function clip(id, x, y, w, h) { return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="34"/></clipPath>`; }
+function separador() { return `<line x1="475" y1="${PY + 30}" x2="475" y2="${PY + PH - 30}" stroke="${C.tinta}" stroke-width="6" stroke-dasharray="18 14"/>`; }
+function libro(x, y, s = 1) {
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})" stroke="${C.tinta}" stroke-width="6" stroke-linejoin="round"><path d="M0 0 L-110 -20 V60 L0 80 Z" fill="${C.blanco}"/><path d="M0 0 L110 -20 V60 L0 80 Z" fill="${C.blanco}"/><path d="M-90 5 l70 12 M-90 25 l70 12 M20 17 l70 -12 M20 37 l70 -12" stroke-width="4"/></g>`;
+}
+function ondas(x, y, k, u, dir = 1) {
+  if (k <= 0) return ''; let s = '';
+  for (let i = 0; i < 3; i++) { const ph = (u * 1.6 + i / 3) % 1; s += `<path d="M${f(x + dir * (20 + ph * 60))} ${f(y - 30 - ph * 20)} q${f(dir * 18)} ${f(30 + ph * 20)} 0 ${f(60 + ph * 40)}" fill="none" stroke="${C.tinta}" stroke-width="6" stroke-linecap="round" opacity="${f(k * (1 - ph) * 100) / 100}"/>`; }
+  return s;
+}
+function cerebroA(x, y, s = 1) {
+  return `<g transform="translate(${x},${y}) scale(${s})" stroke="${C.tinta}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-62 10 C-80 -30 -50 -70 -10 -62 C10 -84 60 -70 62 -36 C84 -20 76 22 50 30 C40 56 -10 60 -24 40 C-50 50 -72 34 -62 10 Z" fill="#F7C6C0"/><path d="M-30 -30 q14 10 4 26 M12 -46 q-6 18 10 26 M30 0 q-20 6 -14 26 M-40 14 q16 -8 26 6" fill="none" stroke-width="5"/></g>`;
+}
+function barraMemoria(x, y, h, k, color) {
+  return `<rect x="${x - 28}" y="${y - h}" width="56" height="${h}" rx="14" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="6"/><rect x="${x - 22}" y="${f(y - 6 - (h - 12) * clamp(k))}" width="44" height="${f((h - 12) * clamp(k))}" rx="10" fill="${color}"/>`;
+}
+function icono(tipo, x, y, s, k) {
+  if (k <= 0) return '';
+  let d = '';
+  if (tipo === 'ojo') d = `<path d="M-70 0 Q0 -60 70 0 Q0 60 -70 0 Z" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="7"/><circle r="24" fill="${C.tinta}"/>`;
+  if (tipo === 'boca') d = `<path d="M-60 -10 Q0 -40 60 -10 Q0 60 -60 -10 Z" fill="${C.rojo}" stroke="${C.tinta}" stroke-width="7"/><path d="M-40 -6 Q0 -20 40 -6" stroke="${C.blanco}" stroke-width="8" fill="none"/>`;
+  if (tipo === 'oreja') d = `<path d="M-30 50 C-60 20 -50 -60 0 -60 C50 -60 60 0 30 20 C10 34 20 60 -10 60 Z" fill="${'#F6DCC4'}" stroke="${C.tinta}" stroke-width="7"/><path d="M-8 -20 C20 -24 26 6 6 12" fill="none" stroke="${C.tinta}" stroke-width="6"/>`;
+  return `<g transform="translate(${x},${y}) scale(${sc(k * s)})">${d}</g>`;
+}
+function pagina(x, y, w, n, marcadas, k = 1) {
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${n * 70 + 60}" rx="14" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="7"/>`;
+  for (let i = 0; i < n; i++) { const yy = y + 50 + i * 70, wl = w - 80 - (i % 3) * 60; if (marcadas.includes(i)) s += `<rect x="${x + 30}" y="${yy - 20}" width="${f(wl * k + 20)}" height="40" rx="8" fill="${SUB}" opacity=".9"/>`; s += linea(x + 40, yy, x + 40 + wl, yy, { w: 10, c: C.grisM }); }
+  return s;
+}
+function subrayador(x, y, ang = -30) { return `<g transform="translate(${f(x)},${f(y)}) rotate(${ang})" stroke="${C.tinta}" stroke-width="6" stroke-linejoin="round"><rect x="-26" y="-200" width="52" height="170" rx="10" fill="${C.acento}"/><path d="M-26 -30 h52 l-10 40 h-32 Z" fill="${SUB}"/></g>`; }
+
+const ESCENAS = {
+  // 1 · Dos estudian lo mismo; uno en voz alta recuerda más.
+  s1(u, T, tc) {
+    const tVA = tc('voz alta'), tMa = tc('de *más*'.replace(/\*/g, '')), tLi = tc('libro'), tRa = tc('rato'), tMe = tc('misma *mesa*'.replace(/\*/g, ''));
+    let s = `<defs>${clip('ci', IZQ.x, PY, IZQ.w, PH)}${clip('cd', DER.x, PY, DER.w, PH)}</defs>`;
+    const km = eout(prog(T, tMa - .3, tMa + .8));
+    for (const [P, id, alto] of [[IZQ, 'ci', true], [DER, 'cd', false]]) {
+      s += `<g clip-path="url(#${id})">${panel(P.x, PY, P.w, PH, alto ? '#EFE8D6' : '#E2DFD9')}${linea(P.x, 1430, P.x + P.w, 1430, { w: 7 })}`;
+      s += `<rect x="${P.c - 150}" y="1250" width="300" height="20" fill="${C.grisM}" stroke="${C.tinta}" stroke-width="6"/>`;
+      s += monigote({ x: P.c - 40, y: 1430, s: .85, angD: 60, cara: alto ? 'feliz' : null });
+      s += libro(P.c + 70, 1120, .8);
+      if (alto && T > tVA - .3) s += ondas(P.c - 10, 960, pop(T, tVA - .2), u);
+      s += barraMemoria(P.x + P.w - 60, 1000, 300, (alto ? .85 : .45) * km, alto ? C.acento : C.grisM) + txt('memoria', P.x + P.w - 60, 1040, { size: 26, w: 600, fill: C.gris });
+      s += '</g>';
+    }
+    s += separador();
+    s += etiquetaCaja('EN VOZ ALTA', IZQ.c, 650, { size: 40 }) + etiquetaCaja('EN SILENCIO', DER.c, 650, { size: 40, fill: C.grisC });
+    if (T > tLi - .1) s += etiquetaCaja('mismo libro · mismo rato · misma mesa', 475, 1475, { size: 32, fill: C.blanco, k: pop(T, tLi) });
+    return `<g opacity="${ent(u + 1)}">${s}</g>`;
+  },
+
+  // 2 · Huella extra: ves, pronuncias, te oyes → «esto lo dije yo».
+  s2(u, T, tc) {
+    const tPr = tc('producción'), tHu = tc('huella extra'), tVe = tc('lo *ves*'.replace(/\*/g, '')), tPn = tc('pronuncias'), tOy = tc('te *oyes*'.replace(/\*/g, '')), tPi = tc('pista'), tDY = tc('esto lo dije yo');
+    let s = panel(PX, PY, PW, PH);
+    const f2 = eio(prog(T, tVe - .4, tVe));
+    if (f2 < 1) {
+      let a = etiquetaCaja('EFECTO DE PRODUCCIÓN', 475, 700, { size: 48, k: pop(T, tPr - .1) });
+      a += cerebroA(475, 1100, 3.2);
+      if (T > tHu - .2) { const k = pop(T, tHu - .1); a += `<g transform="translate(560,1060) rotate(-20) scale(${sc(k)})"><ellipse rx="34" ry="48" fill="${C.acento}" stroke="${C.tinta}" stroke-width="6"/><circle cx="-20" cy="-62" r="10" fill="${C.acento}" stroke="${C.tinta}" stroke-width="4"/><circle cx="2" cy="-70" r="10" fill="${C.acento}" stroke="${C.tinta}" stroke-width="4"/><circle cx="24" cy="-62" r="10" fill="${C.acento}" stroke="${C.tinta}" stroke-width="4"/></g>`; }
+      s += `<g opacity="${f(clamp(1 - f2) * 100) / 100}">${a}</g>`;
+    }
+    if (f2 > 0) {
+      let b = '';
+      b += icono('ojo', 200, 860, 1.2, pop(T, tVe - .1)) + icono('boca', 475, 860, 1.2, pop(T, tPn - .1)) + icono('oreja', 750, 860, 1.2, pop(T, tOy - .1));
+      b += txt('ves', 200, 980, { size: 40, w: 600, op: pop(T, tVe) }) + txt('pronuncias', 475, 980, { size: 40, w: 600, op: pop(T, tPn) }) + txt('te oyes', 750, 980, { size: 40, w: 600, op: pop(T, tOy) });
+      if (T > tPi - .2) { const k = eout(prog(T, tPi - .2, tPi + .4)); b += flecha(200, 1010, lerp(200, 440, k), lerp(1010, 1180, k), { w: 6, h: 18, op: k }) + flecha(475, 1010, 475, lerp(1010, 1160, k), { w: 6, h: 18, op: k }) + flecha(750, 1010, lerp(750, 510, k), lerp(1010, 1180, k), { w: 6, h: 18, op: k }); b += cerebroA(475, 1260, 1.5 * pop(T, tPi - .1)); }
+      if (T > tDY - .1) b += bocadillo(475, 1430, 440, 100, txt('¡Esto lo dije yo!', 0, 16, { size: 46, w: 700 }), { k: pop(T, tDY) });
+      s += `<g opacity="${f(f2 * 100) / 100}">${b}</g>`;
+    }
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 3 · 2017, Canadá: cuatro formas de estudiar, de peor a mejor.
+  s3(u, T, tc) {
+    const t17 = tc('2017'), tCa = tc('Canadá'), t4 = tc('4 formas'), tSi = tc('silencio'), tOP = tc('otra persona'), tGr = tc('grabado'), tVA = tc('leerlo tú');
+    let s = panel(PX, PY, PW, PH);
+    if (T > t17 - .1) s += etiquetaCaja('2017 · CANADÁ', 475, 680, { size: 46, k: pop(T, t17) });
+    const barras = [['silencio', .35, tSi, '🤫'], ['otra persona', .5, tOP, '👂'], ['tu grabación', .78, tGr, '📼'], ['voz alta', .9, tVA, '🗣️']];
+    s += linea(90, 1380, 860, 1380, { w: 6 });
+    barras.forEach(([lab, v, t, em], i) => {
+      const x = 180 + i * 195, k = eout(prog(T, t - .2, t + .6)), h = 520 * v * k;
+      if (k <= 0) s += `<rect x="${x - 70}" y="${1380 - 200}" width="140" height="200" rx="14" fill="none" stroke="${C.grisM}" stroke-width="6" stroke-dasharray="14 10"/>` + txt('?', x, 1310, { size: 90, w: 700, fill: C.grisM, op: ent(u) });
+      s += `<rect x="${x - 70}" y="${f(1380 - h)}" width="140" height="${f(h)}" rx="14" fill="${i === 3 ? C.acento : C.grisC}" stroke="${C.tinta}" stroke-width="6" opacity="${k > 0 ? 1 : 0}"/>`;
+      if (k > 0) s += `<text x="${x}" y="${f(1380 - h - 24)}" font-size="60" text-anchor="middle">${em}</text>` + txt(lab, x, 1440, { size: 30, w: 600, op: k });
+    });
+    if (T > tVA + .3) s += etiquetaCaja('¡LA MEJOR!', 765, 760, { size: 40, k: pop(T, tVA + .3), rot: 6 });
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 4 · Trampa: como un subrayador. Si todo destaca, nada destaca. Y escribir/teclear/labios también.
+  s4(u, T, tc) {
+    const tTr = tc('trampa'), tSu = tc('subrayador'), tUna = tc('si subrayas una'), tTo = tc('Si lo subrayas'), tDe = tc('desaparecía'), tGr = tc('gritar'), tEs = tc('escribirlo'), tTe = tc('teclearlo'), tLa = tc('labios');
+    let s = panel(PX, PY, PW, PH);
+    const f3 = eio(prog(T, tGr - .4, tGr));
+    if (f3 < 1) {
+      let a = '';
+      const todo = T > tTo - .1;
+      const marc = todo ? [0, 1, 2, 3, 4, 5, 6] : (T > tUna - .1 ? [3] : []);
+      const k = todo ? eout(prog(T, tTo, tTo + .8)) : eout(prog(T, tUna, tUna + .5));
+      a += pagina(150, 700, 560, 7, marc, k);
+      a += subrayador(lerp(260, 640, k), todo ? lerp(770, 1170, k) : 940, -30);
+      if (T > tTr - .1 && T < tSu) a += sello(475, 1300, 'TRAMPA', prog(T, tTr, tTr + .25), C.rojo, -6);
+      if (T > tUna + .3 && !todo) a += etiquetaCaja('¡destaca!', 780, 900, { size: 40, k: pop(T, tUna + .3) });
+      if (todo && T > tTo + .6) a += etiquetaCaja('nada destaca', 475, 1340, { size: 46, k: pop(T, tTo + .6), fill: C.grisC });
+      if (T > tDe - .2) a += sello(475, 1200, 'VENTAJA: 0', prog(T, tDe - .1, tDe + .2), C.tinta, -5);
+      s += `<g opacity="${f(clamp(1 - f3) * 100) / 100}">${a}</g>`;
+    }
+    if (f3 > 0) {
+      let b = '';
+      b += g(`<rect x="-40" y="-150" width="80" height="230" rx="10" fill="${C.acento}" stroke="${C.tinta}" stroke-width="6"/><path d="M-40 80 L0 140 L40 80 Z" fill="${'#E9CFA0'}" stroke="${C.tinta}" stroke-width="6"/>`, `translate(200,1050) rotate(20) scale(${sc(pop(T, tEs - .1))})`);
+      b += g(`<rect x="-130" y="-70" width="260" height="140" rx="16" fill="${C.blanco}" stroke="${C.tinta}" stroke-width="6"/>` + [0, 1, 2].map(r => [0, 1, 2, 3, 4].map(c => `<rect x="${-110 + c * 45}" y="${-50 + r * 40}" width="36" height="30" rx="6" fill="${C.grisC}" stroke="${C.tinta}" stroke-width="3"/>`).join('')).join(''), `translate(475,1060) scale(${sc(pop(T, tTe - .1))})`);
+      b += icono('boca', 760, 1060, 1.4, pop(T, tLa - .1));
+      if (T > tGr - .1) b += etiquetaCaja('¡GRITAR!', 475, 780, { size: 64, k: pop(T, tGr), fill: C.grisC }) + linea(300, 740, 650, 830, { c: C.rojo, w: 14 });
+      b += txt('también ayuda', 475, 1300, { size: 52, w: 700, op: pop(T, tLa + .3) });
+      s += `<g opacity="${f(f3 * 100) / 100}">${b}</g>`;
+    }
+    return `<g opacity="${ent(u)}">${s}</g>`;
+  },
+
+  // 5 · Lee en voz alta solo lo importante. Y tu voz vale más que la de otros. Cierre.
+  s5(u, T, tc, esc) {
+    const tIm = tc('importante'), tDe = tc('último detalle'), tTV = tc('tu voz'), tFin = esc.b - 1.3;
+    let s = panel(PX, PY, PW, PH);
+    const f2 = eio(prog(T, tDe - .3, tDe + .1));
+    if (f2 < 1) s += `<g opacity="${f((1 - f2) * 100) / 100}">${pagina(150, 720, 560, 6, [2], eout(prog(T, tIm - .4, tIm + .3)))}${monigote({ x: 780, y: 1440, s: .75, cara: 'feliz', angD: 50 })}${ondas(800, 1080, pop(T, tIm), u, -1)}</g>`;
+    if (f2 > 0) {
+      let b = monigote({ x: 300, y: 1440, s: 1.1, cara: 'feliz' }) + ondas(320, 1000, 1, u);
+      b += icono('oreja', 300, 860, .9, 1);
+      if (T > tTV - .1) b += `<text x="300" y="760" font-size="110" text-anchor="middle" opacity="${pop(T, tTV)}">💛</text>`;
+      b += monigote({ x: 700, y: 1440, s: .9, cara: 'duda', op: .6 }) + ondas(720, 1040, .5, u);
+      b += etiquetaCaja('TU VOZ', 300, 1490, { size: 40, k: pop(T, tTV) }) + etiquetaCaja('LA DE OTRO', 700, 1490, { size: 36, fill: C.grisC });
+      s += `<g opacity="${f(f2 * 100) / 100}">${b}</g>`;
+    }
+    s += tarjetaFinal(prog(T, tFin, tFin + .4));
+    return { svg: `<g opacity="${ent(u)}">${s}</g>`, sinSubs: T > tFin + .2 };
+  },
+};
+
+ESCENAS.portada = function () {
+  let s = `<defs>${clip('pi', IZQ.x, 640, IZQ.w, 860)}${clip('pd', DER.x, 640, DER.w, 860)}</defs>`;
+  for (const [P, id, alto] of [[IZQ, 'pi', true], [DER, 'pd', false]]) {
+    s += `<g clip-path="url(#${id})">${panel(P.x, 640, P.w, 860, alto ? '#EFE8D6' : '#E2DFD9')}${linea(P.x, 1430, P.x + P.w, 1430, { w: 7 })}<rect x="${P.c - 150}" y="1250" width="300" height="20" fill="${C.grisM}" stroke="${C.tinta}" stroke-width="6"/>${monigote({ x: P.c - 40, y: 1430, s: .85, angD: 60, cara: alto ? 'feliz' : 'duda' })}${libro(P.c + 70, 1120, .8)}${alto ? ondas(P.c - 10, 960, 1, .2) : ''}${barraMemoria(P.x + P.w - 60, 1000, 300, alto ? .85 : .45, alto ? C.acento : C.grisM)}</g>`;
+  }
+  s += separador() + txt('¿Quién se acuerda', CX, 330, { size: 88, w: 700 }) + etiquetaCaja('DE MÁS?', CX, 450, { size: 100, rot: -3 });
+  return { svg: s, sinSubs: true };
+};
+
+function SFX(tc, TI, tramos) {
+  const e = [], add = (t, tipo, vol = 1) => e.push({ t: +t.toFixed(3), tipo, vol });
+  tramos.slice(1).forEach(x => add(x.a + .02, 'whoosh', .5));
+  add(tc('voz alta'), 'pop', .5); add(tc('de más'), 'estira', .6); add(tc('libro'), 'tic', .5);
+  add(tc('producción'), 'pop', .6); add(tc('huella extra'), 'brillo', .6); add(tc('lo ves'), 'pop', .5); add(tc('pronuncias'), 'pop', .5); add(tc('te oyes'), 'pop', .5); add(tc('esto lo dije yo'), 'ding', .6);
+  add(tc('2017'), 'golpe', .5); add(tc('silencio'), 'tic', .6); add(tc('otra persona'), 'tic', .6); add(tc('grabado'), 'tic', .6); add(tc('leerlo tú'), 'brillo', .8);
+  add(tc('trampa'), 'sello', .8); add(tc('si subrayas una'), 'lapiz', .5); add(tc('Si lo subrayas'), 'lapiz', .6); add(tc('desaparecía'), 'sello', .8);
+  add(tc('escribirlo'), 'pop', .5); add(tc('teclearlo'), 'pop', .5); add(tc('labios'), 'pop', .5);
+  add(tc('importante'), 'lapiz', .5); add(tc('tu voz'), 'brillo', .6);
+  add(tramos[tramos.length - 1].b - 1.3, 'cierre', .8);
+  return e.sort((a, b) => a.t - b.t);
+}
+if (typeof module !== 'undefined') module.exports = { ESCENAS, SFX };
+```
+
 ## `videos/001-caminar-en-circulos/timeline.json`
 ```json
 {
@@ -2395,6 +2921,565 @@ if (typeof module !== 'undefined') module.exports = { ESCENAS, SFX };
   },
   {
    "pausa": 1.0
+  }
+ ]
+}```
+
+## `videos/005-brazo-solo/timeline.json`
+```json
+{
+ "titulo": "Tu brazo se va a levantar solo",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 1.0
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "Haz esto ahora: tu brazo se va a levantar solo.",
+   "trozos": [
+    "Haz esto *ahora*",
+    "tu *brazo*",
+    "se va a levantar",
+    "*solo*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L1b",
+   "texto": "Y al de al lado, que no ha empujado, no le pasará nada.",
+   "trozos": [
+    "Y al de al lado",
+    "que *no ha empujado*",
+    "no le pasará *nada*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L2",
+   "texto": "Ponte en el marco de una puerta, y empuja hacia fuera con el dorso de la mano. Fuerte. Unos treinta segundos.",
+   "trozos": [
+    "Ponte en el marco",
+    "de una *puerta*",
+    "y empuja hacia fuera",
+    "con el *dorso* de la mano",
+    "*Fuerte*",
+    "Unos *30 segundos*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "linea": "L3",
+   "texto": "Ahora sal, deja el brazo muerto... y mira.",
+   "trozos": [
+    "Ahora *sal*",
+    "deja el brazo *muerto*",
+    "y *mira*"
+   ]
+  },
+  {
+   "pausa": 1.6
+  },
+  {
+   "linea": "L4",
+   "texto": "Sube solo. Como si llevara un globo atado.",
+   "trozos": [
+    "Sube *solo*",
+    "Como si llevara",
+    "un *globo* atado"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L4b",
+   "texto": "A mucha gente le funciona a la primera. Si a ti no, empuja un poco más de rato.",
+   "trozos": [
+    "A mucha gente",
+    "le funciona",
+    "a la *primera*",
+    "Si a ti no",
+    "empuja un poco",
+    "*más de rato*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L5",
+   "texto": "Tiene nombre: fenómeno de Kónstam. Lo describió un neurólogo alemán en mil novecientos quince.",
+   "trozos": [
+    "Tiene nombre:",
+    "fenómeno de *Kohnstamm*",
+    "Lo describió",
+    "un neurólogo alemán",
+    "en *1915*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L6",
+   "texto": "Después de tanto rato empujando, el músculo sigue contrayéndose por su cuenta, aunque tú ya hayas parado.",
+   "trozos": [
+    "Después de tanto rato",
+    "*empujando*",
+    "el músculo sigue",
+    "contrayéndose",
+    "*por su cuenta*",
+    "aunque tú",
+    "ya hayas parado"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L7",
+   "texto": "Como cuando bajas de un barco, y sigues notando el balanceo en tierra firme.",
+   "trozos": [
+    "Como cuando bajas",
+    "de un *barco*",
+    "y sigues notando",
+    "el *balanceo*",
+    "en tierra firme"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s6"
+  },
+  {
+   "linea": "L8",
+   "texto": "Lo más raro es la sensación: el brazo parece más ligero que nunca. Tu cerebro no ha dado la orden de subirlo, así que no lo siente como algo que haces tú.",
+   "trozos": [
+    "Lo más raro",
+    "es la *sensación*",
+    "el brazo parece",
+    "más *ligero* que nunca",
+    "Tu *cerebro*",
+    "no ha dado la orden",
+    "así que no lo siente",
+    "como algo que *haces tú*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s7"
+  },
+  {
+   "linea": "L9",
+   "texto": "Y si intentas bajarlo a la fuerza, notas como si algo empujara desde dentro. Por qué pasa exactamente, todavía se discute.",
+   "trozos": [
+    "Y si intentas",
+    "*bajarlo* a la fuerza",
+    "notas como si algo",
+    "*empujara* desde dentro",
+    "Por qué pasa exactamente",
+    "todavía se *discute*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s8"
+  },
+  {
+   "linea": "L10",
+   "texto": "¿Te ha subido? Cuéntamelo en comentarios.",
+   "trozos": [
+    "¿Te ha *subido*?",
+    "Cuéntamelo",
+    "en *comentarios*"
+   ]
+  },
+  {
+   "pausa": 1.4
+  }
+ ]
+}```
+
+## `videos/006-tostada/timeline.json`
+```json
+{
+ "titulo": "Por qué la tostada cae del lado de la mantequilla",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 0.95
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "¿Por qué la tostada siempre cae del lado de la mantequilla?",
+   "trozos": [
+    "¿Por qué la *tostada*",
+    "siempre cae",
+    "del lado de",
+    "la *mantequilla*?"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L2",
+   "texto": "No es mala suerte. Es física.",
+   "trozos": [
+    "No es *mala suerte*",
+    "Es *física*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L3",
+   "texto": "Cuando se resbala del borde de la mesa, empieza a girar mientras cae.",
+   "trozos": [
+    "Cuando se resbala",
+    "del *borde* de la mesa",
+    "empieza a *girar*",
+    "mientras cae"
+   ]
+  },
+  {
+   "pausa": 0.25
+  },
+  {
+   "linea": "L4",
+   "texto": "Y desde la altura de una mesa normal, le da tiempo a dar más o menos media vuelta. Justo la necesaria para caer boca abajo.",
+   "trozos": [
+    "Y desde la altura",
+    "de una *mesa* normal",
+    "le da tiempo a dar",
+    "más o menos",
+    "*media vuelta*",
+    "Justo la necesaria",
+    "para caer *boca abajo*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L5",
+   "texto": "Es como saltar de un trampolín demasiado bajo: te da tiempo a empezar la voltereta, pero no a terminarla.",
+   "trozos": [
+    "Es como saltar",
+    "de un *trampolín*",
+    "demasiado bajo",
+    "te da tiempo a empezar",
+    "la *voltereta*",
+    "pero *no a terminarla*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L6",
+   "texto": "Lo calculó en mil novecientos noventa y cinco el físico Robert Matius, y le dieron un Ig Nóbel.",
+   "trozos": [
+    "Lo calculó en *1995*",
+    "el físico",
+    "*Robert Matthews*",
+    "y le dieron",
+    "un *Ig Nobel*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L7",
+   "texto": "Años después lo comprobó con más de mil escolares británicos. Tiraron casi diez mil tostadas, y el sesenta y dos por ciento cayó del lado de la mantequilla.",
+   "trozos": [
+    "Años después",
+    "lo *comprobó*",
+    "con más de *mil escolares*",
+    "británicos",
+    "Tiraron casi",
+    "*10.000 tostadas*",
+    "y el *62 %*",
+    "cayó del lado",
+    "de la mantequilla"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L8",
+   "texto": "Para que cayera bien, la mesa tendría que medir más de tres metros. Una mesa para gigantes.",
+   "trozos": [
+    "Para que cayera *bien*",
+    "la mesa tendría",
+    "que medir más de",
+    "*3 metros*",
+    "Una mesa",
+    "para *gigantes*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s6"
+  },
+  {
+   "linea": "L9",
+   "texto": "Y según Matius, las mesas miden lo que miden porque nosotros medimos lo que medimos. Y no podríamos ser mucho más altos sin rompernos la cabeza en cada caída.",
+   "trozos": [
+    "Y según *Matthews*",
+    "las mesas miden",
+    "lo que miden",
+    "porque *nosotros*",
+    "medimos lo que medimos",
+    "Y no podríamos ser",
+    "mucho *más altos*",
+    "sin rompernos la cabeza",
+    "en cada *caída*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "linea": "L10",
+   "texto": "Así que, si tu tostada cae mal, échale la culpa a tu altura.",
+   "trozos": [
+    "Así que",
+    "si tu tostada",
+    "cae *mal*",
+    "échale la culpa",
+    "a tu *altura*"
+   ]
+  },
+  {
+   "pausa": 2.1
+  }
+ ]
+}```
+
+## `videos/007-leer-en-voz-alta/timeline.json`
+```json
+{
+ "titulo": "Leer en voz alta",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 0.98
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "Estos dos estudian lo mismo. Uno lo lee en voz alta... y se acuerda de más.",
+   "trozos": [
+    "Estos dos estudian",
+    "lo *mismo*",
+    "Uno lo lee",
+    "en *voz alta*",
+    "y se acuerda",
+    "de *más*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L1b",
+   "texto": "Mismo libro, mismo rato, misma mesa.",
+   "trozos": [
+    "Mismo *libro*",
+    "mismo *rato*",
+    "misma *mesa*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L2",
+   "texto": "Tiene nombre: efecto de producción. Lo que dices en voz alta deja una huella extra en tu memoria.",
+   "trozos": [
+    "Tiene nombre:",
+    "efecto de *producción*",
+    "Lo que dices",
+    "en voz alta",
+    "deja una *huella extra*",
+    "en tu memoria"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L3",
+   "texto": "Al leerlo, no solo lo ves: también lo pronuncias, y te oyes. Y cuando toca recordar, tu cerebro tiene una pista más: esto lo dije yo.",
+   "trozos": [
+    "Al leerlo",
+    "no solo lo *ves*",
+    "también lo *pronuncias*",
+    "y te *oyes*",
+    "Y cuando toca recordar",
+    "tu cerebro tiene",
+    "una *pista* más",
+    "*esto lo dije yo*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L4",
+   "texto": "En dos mil diecisiete, en una universidad de Canadá, compararon cuatro formas de estudiar. La peor: leer en silencio. Después, oír a otra persona. Luego, oírte a ti mismo grabado. Y la mejor: leerlo tú, en voz alta.",
+   "trozos": [
+    "En *2017*",
+    "en una universidad",
+    "de *Canadá*",
+    "compararon",
+    "*4 formas* de estudiar",
+    "La peor:",
+    "leer en *silencio*",
+    "Después, oír",
+    "a *otra persona*",
+    "Luego, oírte",
+    "a ti mismo *grabado*",
+    "Y la mejor:",
+    "leerlo tú",
+    "en *voz alta*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L5",
+   "texto": "Pero tiene trampa. Funciona como un subrayador: si subrayas una frase, destaca. Si lo subrayas todo, no destaca nada.",
+   "trozos": [
+    "Pero tiene *trampa*",
+    "Funciona como",
+    "un *subrayador*",
+    "si subrayas una frase",
+    "*destaca*",
+    "Si lo subrayas *todo*",
+    "no destaca *nada*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L6",
+   "texto": "En los experimentos, cuando todo se leía en voz alta, la ventaja desaparecía.",
+   "trozos": [
+    "En los experimentos",
+    "cuando *todo* se leía",
+    "en voz alta",
+    "la ventaja",
+    "*desaparecía*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L6b",
+   "texto": "Y no hace falta gritar: escribirlo, teclearlo o incluso moverlo con los labios también ayuda.",
+   "trozos": [
+    "Y no hace falta *gritar*",
+    "*escribirlo*",
+    "*teclearlo*",
+    "o incluso moverlo",
+    "con los *labios*",
+    "también ayuda"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L7",
+   "texto": "Así que lee en voz alta solo lo importante. Y un último detalle: a tu cerebro le sirve más tu voz que la de los demás.",
+   "trozos": [
+    "Así que lee en voz alta",
+    "solo lo *importante*",
+    "Y un último detalle:",
+    "a tu cerebro",
+    "le sirve más",
+    "*tu voz*",
+    "que la de los demás"
+   ]
+  },
+  {
+   "pausa": 1.5
   }
  ]
 }```
