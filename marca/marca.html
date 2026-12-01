@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../motor/fuentes/fredoka.css">
+<style>html,body{margin:0;overflow:hidden;background:transparent}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../motor/kit.js"></script><script src="../motor/kit-plano.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), tipo = Q.get('t');
+function cabeza(x, y, r, o = {}) {   // cara del monigote mirando arriba, curiosa
+  let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.papel}" stroke="${C.tinta}" stroke-width="${r * .14}"/>`;
+  s += `<circle cx="${x - r * .24}" cy="${y - r * .3}" r="${r * .11}" fill="${C.tinta}"/><circle cx="${x + r * .36}" cy="${y - r * .3}" r="${r * .11}" fill="${C.tinta}"/>`;
+  s += `<path d="M${x - r * .28} ${y + r * .3} q${r * .28} ${r * .22} ${r * .56} 0" fill="none" stroke="${C.tinta}" stroke-width="${r * .1}" stroke-linecap="round"/>`;
+  return s;
+}
+function pregunta(x, y, size, rot = 12) {
+  return `<g transform="translate(${x},${y}) rotate(${rot})"><text x="0" y="0" font-family="Fredoka" font-weight="700" font-size="${size}" text-anchor="middle" fill="${C.tinta}" stroke="${C.papel}" stroke-width="${size * .06}" paint-order="stroke">?</text></g>`;
+}
+const R = {
+  perfil(W) {   // 1080×1080, pensado para verse en círculo
+    let s = `<rect width="${W}" height="${W}" fill="${C.acento}"/>`;
+    s += `<circle cx="${W / 2}" cy="${W / 2}" r="${W * .5}" fill="${C.acento}"/>`;
+    s += cabeza(W * .44, W * .56, W * .27);
+    s += pregunta(W * .76, W * .45, W * .42, 14);
+    return s;
+  },
+  marca(W) {    // marca de agua 150×150 (YouTube), fondo transparente
+    let s = `<circle cx="${W / 2}" cy="${W / 2}" r="${W * .48}" fill="${C.acento}" stroke="${C.tinta}" stroke-width="${W * .04}"/>`;
+    s += cabeza(W * .44, W * .56, W * .24) + pregunta(W * .74, W * .46, W * .38, 14);
+    return s;
+  },
+  banner(W, H) { // 2560×1440, zona segura central 1546×423
+    let s = `<rect width="${W}" height="${H}" fill="${C.papel}"/>`;
+    // mitad derecha: plano técnico (el estilo 2 del canal) en diagonal
+    s += `<defs><clipPath id="d"><path d="M1500 0 H${W} V${H} H1060 Z"/></clipPath></defs><g clip-path="url(#d)"><rect width="${W}" height="${H}" fill="${P.fondo}"/>`;
+    for (let x = 0; x <= W; x += 48) s += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${P.rejilla}" stroke-width="2"/>`;
+    for (let y = 0; y <= H; y += 48) s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${P.rejilla}" stroke-width="2"/>`;
+    s += `</g><path d="M1500 0 L1060 ${H}" stroke="${C.tinta}" stroke-width="10" stroke-dasharray="30 22"/>`;
+    // decoración (fuera de la zona segura en escritorio y TV)
+    s += monigote({ x: 210, y: 1200, s: 1.3, fase: 1.2, mira: 1, cara: 'feliz' });
+    s += monigote({ x: 420, y: 1200, s: 1.3, mira: 0, cara: 'duda', brazos: 'pensar' });
+    s += linea(80, 1200, 540, 1200, { w: 8 });
+    s += sol(170, 260, 60, 0) + nube(560, 250, 1);
+    s += g(microondas(0, 0, .75, { magnetron: true, dentro: onda(-320, 120, -60, 22, 0, 4, { w: 6 }) + onda(-320, 120, 40, 22, 1, 4, { w: 6, op: .7 }) }), 'translate(2120,1050)');
+    s += molecula(2330, 330, 18, 1.2, { signos: 1 }) + molecula(2010, 270, -30, .9);
+    // centro: nombre y lema
+    const cx = W / 2, cy = H / 2;
+    s += `<g transform="translate(${cx},${cy - 70}) rotate(-2)"><rect x="-620" y="-125" width="1240" height="250" rx="50" fill="${C.acento}" stroke="${C.tinta}" stroke-width="12"/>` + txt('¿Y eso cómo va?', 0, 50, { size: 150, w: 700 }) + `</g>`;
+    s += `<rect x="${cx - 700}" y="${cy + 80}" width="1400" height="96" rx="48" fill="${C.tinta}"/>` + txt('Lo ves todos los días, pero ¿sabes cómo funciona?', cx, cy + 146, { size: 54, w: 600, fill: C.papel });
+    return s;
+  },
+};
+window.dibujar = async () => {
+  await document.fonts.load('700 100px Fredoka'); await document.fonts.load('600 50px Fredoka');
+  const W = +Q.get('w'), H = +(Q.get('h') || W), el = document.getElementById('s');
+  el.setAttribute('width', W); el.setAttribute('height', H); el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  el.innerHTML = R[tipo](W, H); return true;
+};
+</script></body></html>
