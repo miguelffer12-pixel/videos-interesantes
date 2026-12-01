@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#14305A;font-family:'Space Grotesk',sans-serif;overflow:hidden}
+.cap{position:absolute;top:300px;left:60px;width:830px;text-align:center;font-size:92px;font-weight:700;color:#F2F6FF;line-height:1.1}
+.k{display:inline-block;color:#14305A;background:#FFD23F;padding:0 22px;border-radius:6px}
+.n{position:absolute;font-size:40px;color:#9FC2F0;font-weight:500}
+</style></head><body>
+<svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#24467A" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9FC2F0"/></marker></defs>
+<rect width="1080" height="1920" fill="url(#grid)"/>
+<g stroke="#F2F6FF" stroke-width="6" fill="none" stroke-linejoin="round">
+ <rect x="110" y="680" width="760" height="560" rx="24"/>
+ <rect x="150" y="720" width="520" height="480" rx="12" stroke-dasharray="14 10"/>
+ <rect x="700" y="720" width="130" height="480" rx="8"/>
+ <circle cx="765" cy="800" r="30"/><circle cx="765" cy="900" r="30"/>
+ <rect x="725" y="980" width="80" height="140" rx="6"/>
+ <ellipse cx="410" cy="1150" rx="200" ry="26"/>
+ <path d="M300 1120 Q410 1060 520 1120 Z" fill="#14305A"/>
+</g>
+<!-- ondas -->
+<g stroke="#FFD23F" stroke-width="6" fill="none" stroke-linecap="round">
+ <path d="M170 800 q30 -30 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+ <path d="M170 900 q30 -30 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" opacity=".7"/>
+</g>
+<!-- moléculas de agua girando -->
+<g transform="translate(360,1010) rotate(25)"><circle r="26" fill="#FF6B57"/><circle cx="-30" cy="22" r="15" fill="#F2F6FF"/><circle cx="30" cy="22" r="15" fill="#F2F6FF"/></g>
+<g transform="translate(460,1040) rotate(-40)"><circle r="26" fill="#FF6B57"/><circle cx="-30" cy="22" r="15" fill="#F2F6FF"/><circle cx="30" cy="22" r="15" fill="#F2F6FF"/></g>
+<g stroke="#9FC2F0" stroke-width="4" fill="none"><path d="M320 960 a55 55 0 0 1 80 -10" marker-end="url(#ar)"/><path d="M500 990 a55 55 0 0 0 -70 -20" marker-end="url(#ar)"/></g>
+<line x1="560" y1="1300" x2="460" y2="1060" stroke="#9FC2F0" stroke-width="3"/>
+</svg>
+<div class="cap">¿Cómo calienta<br>sin <span class="k">fuego</span>?</div>
+<div class="n" style="left:470px;top:1300px">moléculas de agua</div>
+<div class="n" style="left:110px;top:620px">FIG. 1 — MICROONDAS</div>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#F3E9D6;font-family:Fraunces,serif;overflow:hidden}
+.cap{position:absolute;top:250px;left:40px;width:870px;text-align:center;font-size:84px;font-weight:700;color:#2E2A3A;line-height:1.1}
+.k{display:inline-block;color:#fff;background:#3E6FB0;padding:0 24px;border-radius:10px;box-shadow:8px 8px 0 #2E2A3A}
+</style></head><body>
+<svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+<defs>
+ <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="38" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.75" result="ga"/>
+  <feComposite in="d" in2="ga" operator="in" result="tex"/>
+  <feBlend in="d" in2="tex" mode="multiply"/>
+ </filter>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"/><feColorMatrix values="0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.10 0"/></filter>
+ <radialGradient id="sun"><stop offset="0" stop-color="#E8F2FF"/><stop offset=".35" stop-color="#9CC3EA"/><stop offset="1" stop-color="#9CC3EA" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9905E"/><stop offset=".55" stop-color="#D9A574"/><stop offset="1" stop-color="#7FA6C9"/></linearGradient>
+</defs>
+<g filter="url(#wc)">
+ <rect x="70" y="600" width="820" height="880" rx="30" fill="url(#sky)"/>
+ <circle cx="520" cy="1170" r="260" fill="url(#sun)"/>
+ <circle cx="520" cy="1170" r="46" fill="#F4FAFF"/>
+ <path d="M70 1240 Q260 1150 420 1230 T760 1200 T890 1220 V1480 H70Z" fill="#A6543A"/>
+ <path d="M70 1330 Q300 1270 520 1340 T890 1310 V1480 H70Z" fill="#7E3A28"/>
+</g>
+<!-- recorte articulado: rover -->
+<g transform="translate(250,1300)" stroke="#2E2A3A" stroke-width="7" stroke-linejoin="round">
+ <rect x="-90" y="-80" width="180" height="70" rx="10" fill="#E9DFC8"/>
+ <rect x="-20" y="-140" width="16" height="62" fill="#E9DFC8"/><rect x="-46" y="-168" width="70" height="34" rx="6" fill="#E9DFC8"/>
+ <circle cx="-60" cy="0" r="26" fill="#4A4458"/><circle cx="0" cy="0" r="26" fill="#4A4458"/><circle cx="60" cy="0" r="26" fill="#4A4458"/>
+ <circle cx="-60" cy="0" r="5" fill="#E9DFC8"/><circle cx="0" cy="0" r="5" fill="#E9DFC8"/><circle cx="60" cy="0" r="5" fill="#E9DFC8"/>
+</g>
+<rect x="70" y="600" width="820" height="880" rx="30" fill="none" stroke="#2E2A3A" stroke-width="8"/>
+<rect width="1080" height="1920" filter="url(#paper)"/>
+</svg>
+<div class="cap">En Marte, el atardecer<br>es <span class="k">azul</span></div>
+</body></html>
