@@ -13,7 +13,7 @@ Es tu sistema nervioso el que da la orden. Tanto, que si el nervio está cortado
 
 ¿Tú también te miras los dedos de pasa al salir de la ducha? 👇
 
-#curiosidades #sabiasque #ciencia #cuerpohumano #datoscuriosos #cerebro #aprendeentiktok #yesocomova
+#curiosidades #sabiasque #ciencia #cuerpohumano #datoscuriosos #cerebro #aprendeentiktok #ahoraentiendo
 ```
 - **Texto en la portada:** `¿Por qué se arrugan los DEDOS?`
 - **Comentario fijado:** `Dato extra: en 2025 vieron que las arrugas salen siempre con el mismo dibujo. Tus dedos tienen una huella secreta 👆`

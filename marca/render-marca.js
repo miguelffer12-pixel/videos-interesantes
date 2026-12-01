@@ -1,6 +1,6 @@
-// Renderiza la foto de perfil, la marca de agua y el banner. Uso: node marca/render-marca.js
+// Renderiza el banner de YouTube (la foto de perfil y la marca de agua salen de perfil.html). Uso: node marca/render-marca.js
 const { chromium } = require('playwright'); const path = require('path');
-const piezas = [['perfil', 1080, 1080, 'foto-perfil.png', true], ['marca', 150, 150, 'marca-agua-youtube.png', false], ['banner', 2560, 1440, 'banner-youtube.png', true]];
+const piezas = [['banner', 2560, 1440, 'banner-youtube.png', true]];
 (async () => {
   const b = await chromium.launch();
   for (const [t, w, h, out, opaco] of piezas) {

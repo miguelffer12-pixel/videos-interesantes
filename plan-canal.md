@@ -1,4 +1,4 @@
-# Plan del canal: «¿Y eso cómo va?»
+# Plan del canal: «Ahora entiendo»
 
 > Lo ves todos los días, pero ¿sabes cómo funciona?
 > Este es el documento de referencia: cualquier chat nuevo empieza leyéndolo y lo sigue.
@@ -7,14 +7,14 @@
 
 | Tema | Decisión | Por qué |
 |---|---|---|
-| Nombre | **¿Y eso cómo va?** · usuario sugerido: `@yesocomova` (alternativas: `@yesocomova_`, `@y.eso.como.va`) | Es una pregunta, igual que los ganchos, y suena muy de España. |
+| Nombre | **Ahora entiendo** (cambiado por el usuario el 1-dic-2026; antes «¿Y eso cómo va?») · usuario sugerido: `@ahoraentiendo` | El momento «¡ajá!» al final de cada vídeo. |
 | Estilo base | **A · Monigotes en pantalla partida**: fondo crema `#F4F1EA`, trazo `#2B2B2B`, grises cálidos y **un solo acento mostaza `#FFB020`** (rojo `#E5533D` solo para «MITO» o tachar) | Comparar a dos personas es el formato que más funciona en el nicho, y además es rápido de producir. |
 | Estilo 2 | **C · Plano técnico** (fondo azul de plano `#14305A`, rejilla, «FIG. n — …» arriba, líneas claras, acento mostaza, coral `#FF6B57` para calor y azul `#6FB7FF` para frío) para «cómo funciona» de objetos | Diferencia el canal frente a los que usan 3D. Kit hecho en el vídeo 002 (`motor/kit-plano.js`). |
 | Estilo especial | B · Libro ilustrado con acuarela: solo para especiales (historia o animales) si los A y C funcionan | Es el más lento de producir. |
 | Tipografía | **Fredoka** (redonda y amable), negrita para los subtítulos | Se lee bien en el móvil y tiene personalidad. |
-| Personaje | No hay mascota: los protagonistas son monigotes y el «estás aquí» mostaza | Menos dibujo por vídeo y la identidad está en el color y el formato. |
+| Personaje | No hay mascota: los protagonistas son monigotes. Logo: **bombilla encendida con un «!»** sobre azul de plano (`marca/foto-perfil.png`) | La bombilla es el «ahora entiendo». |
 | Series | Vídeos independientes con 3 series fijas: **Dos personas, un hábito** (A) · **Por dentro** (C, objetos) · **Bicho raro** (A, animales) | Cada vídeo se entiende solo y la serie hace que se reconozca el formato. |
-| Cierre | Tarjeta mostaza «¿Y eso cómo va?» en el último segundo | Es la marca del canal y no alarga el vídeo. |
+| Cierre | Tarjeta mostaza **«Ahora entiendo»** con la bombilla en el último segundo. Los vídeos 001–004 se hicieron con «¿Y eso cómo va?» | Es la marca del canal y no alarga el vídeo. |
 
 ## 2. Formato fijo de cada vídeo
 - 1080×1920, 30 fps, **61–65 s** (para poder entrar en programas de monetización que piden más de 1 minuto).

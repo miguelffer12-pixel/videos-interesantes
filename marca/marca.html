@@ -43,7 +43,7 @@ const R = {
     s += molecula(2330, 330, 18, 1.2, { signos: 1 }) + molecula(2010, 270, -30, .9);
     // centro: nombre y lema
     const cx = W / 2, cy = H / 2;
-    s += `<g transform="translate(${cx},${cy - 70}) rotate(-2)"><rect x="-620" y="-125" width="1240" height="250" rx="50" fill="${C.acento}" stroke="${C.tinta}" stroke-width="12"/>` + txt('¿Y eso cómo va?', 0, 50, { size: 150, w: 700 }) + `</g>`;
+    s += `<g transform="translate(${cx},${cy - 70}) rotate(-2)"><rect x="-620" y="-125" width="1240" height="250" rx="50" fill="${C.acento}" stroke="${C.tinta}" stroke-width="12"/>` + txt('Ahora entiendo', 75, 48, { size: 136, w: 700 }) + `<g transform="translate(-535,-10) scale(.3) rotate(-8)"><path d="M0 -230 C130 -230 215 -140 215 -20 C215 70 160 120 130 170 C115 195 110 215 110 240 H-110 C-110 215 -115 195 -130 170 C-160 120 -215 70 -215 -20 C-215 -140 -130 -230 0 -230 Z" fill="#FFF2B8" stroke="${C.tinta}" stroke-width="26"/><path d="M0 -120 V40" stroke="${C.tinta}" stroke-width="44" stroke-linecap="round"/><circle cx="0" cy="110" r="28" fill="${C.tinta}"/><rect x="-115" y="240" width="230" height="60" rx="18" fill="#B5B0A5" stroke="${C.tinta}" stroke-width="22"/></g>` + `</g>`;
     s += `<rect x="${cx - 700}" y="${cy + 80}" width="1400" height="96" rx="48" fill="${C.tinta}"/>` + txt('Lo ves todos los días, pero ¿sabes cómo funciona?', cx, cy + 146, { size: 54, w: 600, fill: C.papel });
     return s;
   },
