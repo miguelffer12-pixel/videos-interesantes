@@ -29,6 +29,13 @@ Playwright y Chromium ya vienen instalados en el entorno. La fuente Fredoka est�
 - Lecciones del vídeo 001: los monigotes pequeños no se ven en el móvil; los decorados que pasan por detrás, mejor semitransparentes; en los mapas vistos desde arriba, el caminante es un punto mostaza «estás aquí» y sin texturas que parezcan ruido.
 
 
+## Estilo C: reglas del kit (`motor/kit-plano.js`)
+- Las escenas devuelven `{svg, oscuro: true, fondo: P.fondo}`: los subtítulos pasan a blanco con la caja mostaza.
+- `fondoPlano()` (rejilla) y `lamina(n, 'TÍTULO')` (etiqueta «FIG. n — …» en y = 590).
+- Piezas: `microondas(x, y, s, {magnetron, dentro})`, `molecula(x, y, ang, s, {signos})`, `onda(x1, x2, y, amp, fase, ciclos)`, `cota(x1, y1, x2, y2, texto, k)`, `termometro(x, y, h, nivel, color)`, `mano`, `chispa`, `llama`, `radar`, `cuenco` y `mezclaColor(a, b, k)` (de frío a caliente).
+- El monigote del estilo A también vale aquí: `monigote({c: P.linea, relleno: P.fondo})`.
+- Lecciones del vídeo 002: si un fenómeno es demasiado rápido para verse, se rotula «A CÁMARA SÚPER LENTA». Los números grandes se muestran con un contador que sube. Los signos + y − van en cajas grandes (size ≥ 110).
+
 ## `motor/kit.js`
 ```javascript
 // Kit de dibujo del canal "¿Y eso cómo va?" — estilo A (monigotes) y C (plano técnico).
@@ -169,6 +176,95 @@ function etiquetaCaja(s, x, y, o = {}) {
 if (typeof module !== 'undefined') module.exports = { C, W, H, CX, FONT, clamp, lerp, prog, eio, eout, back, pop, fade, rnd, f, rad, g, txt, linea, escala, trazo, monigote, arbol, nube, sol, duna, bocadillo, sello, flecha, panel, etiquetaCaja };
 ```
 
+## `motor/kit-plano.js`
+```javascript
+// Kit del estilo C · «Plano técnico» (serie «Por dentro»). Usa las funciones de kit.js.
+// Fondo azul de plano, líneas claras, cotas y etiquetas; el acento mostaza es el mismo del canal.
+
+const P = {
+  fondo: '#14305A', rejilla: '#1F4475', rejillaF: '#2A5288', linea: '#F2F6FF', suave: '#9FC2F0',
+  acento: '#FFB020', caliente: '#FF6B57', frio: '#6FB7FF', oxigeno: '#FF6B57', hidrogeno: '#F2F6FF'
+};
+
+function fondoPlano(u = 0) {
+  let s = `<rect width="1080" height="1920" fill="${P.fondo}"/>`;
+  for (let x = 0; x <= 1080; x += 45) s += `<line x1="${x}" y1="0" x2="${x}" y2="1920" stroke="${x % 180 ? P.rejilla : P.rejillaF}" stroke-width="${x % 180 ? 2 : 3}"/>`;
+  for (let y = 0; y <= 1920; y += 45) s += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="${y % 180 ? P.rejilla : P.rejillaF}" stroke-width="${y % 180 ? 2 : 3}"/>`;
+  return s;
+}
+// Título de lámina pequeño (arriba a la izquierda de la zona de dibujo)
+function lamina(n, s, y = 590) {
+  return txt(`FIG. ${n} — ${s}`, 60, y, { size: 34, w: 600, fill: P.suave, anchor: 'start', ls: 2 });
+}
+const ln = (x1, y1, x2, y2, o = {}) => linea(x1, y1, x2, y2, Object.assign({ c: P.linea, w: 6 }, o));
+const tx = (s, x, y, o = {}) => txt(s, x, y, Object.assign({ fill: P.linea }, o));
+// Cota: línea con topes y texto en caja
+function cota(x1, y1, x2, y2, s, k = 1, o = {}) {
+  if (k <= 0) return '';
+  const xe = lerp(x1, x2, k), ye = lerp(y1, y2, k), a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a) * 20, ny = Math.cos(a) * 20;
+  let r = ln(x1, y1, xe, ye, { c: P.acento, w: 5 }) + ln(x1 - nx, y1 - ny, x1 + nx, y1 + ny, { c: P.acento, w: 5 });
+  if (k >= 1) r += ln(x2 - nx, y2 - ny, x2 + nx, y2 + ny, { c: P.acento, w: 5 });
+  if (s && k > .6) r += etiquetaCaja(s, (x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 0), { size: o.size || 46, k: clamp((k - .6) / .4), tc: P.fondo });
+  return r;
+}
+// Molécula de agua: O grande + dos H. ang en grados. signos: muestra + y −
+function molecula(x, y, ang = 0, s = 1, o = {}) {
+  let m = `<circle r="46" fill="${P.oxigeno}" stroke="${P.linea}" stroke-width="6"/>`;
+  for (const d of [-52, 52]) { const hx = Math.cos(rad(90 + d)) * 64, hy = Math.sin(rad(90 + d)) * 64; m = `<line x1="0" y1="0" x2="${f(hx)}" y2="${f(hy)}" stroke="${P.linea}" stroke-width="10"/><circle cx="${f(hx)}" cy="${f(hy)}" r="28" fill="${P.hidrogeno}" stroke="${P.linea}" stroke-width="6"/>` + m; }
+  if (o.signos) m += `<g opacity="${o.signos}">` + txt('−', 0, -62, { size: 70, w: 700, fill: P.linea }) + txt('+', 0, 128, { size: 70, w: 700, fill: P.acento }) + '</g>';
+  return `<g transform="translate(${f(x)},${f(y)}) rotate(${f(ang)}) scale(${s})" ${o.op != null ? `opacity="${o.op}"` : ''}>${m}</g>`;
+}
+// Onda senoidal horizontal
+function onda(x1, x2, y, amp, fase, ciclos, o = {}) {
+  let d = ''; const n = 120;
+  for (let i = 0; i <= n; i++) { const q = i / n, x = lerp(x1, x2, q), yy = y + amp * Math.sin(q * ciclos * 2 * Math.PI - fase); d += (i ? 'L' : 'M') + f(x) + ' ' + f(yy); }
+  return `<path d="${d}" fill="none" stroke="${o.c || P.acento}" stroke-width="${o.w || 7}" stroke-linecap="round" ${o.op != null ? `opacity="${o.op}"` : ''}/>`;
+}
+// Microondas en corte: caja, cavidad, panel, magnetrón y guía de ondas
+function microondas(x, y, s = 1, o = {}) {
+  const W = 760, H = 480;
+  let m = `<rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="26" fill="${P.fondo}" stroke="${P.linea}" stroke-width="8"/>`;
+  m += `<rect x="${-W / 2 + 30}" y="${-H / 2 + 30}" width="${W - 230}" height="${H - 60}" rx="12" fill="none" stroke="${P.linea}" stroke-width="5" stroke-dasharray="16 10"/>`;
+  m += `<rect x="${W / 2 - 170}" y="${-H / 2 + 30}" width="140" height="${H - 60}" rx="10" fill="none" stroke="${P.linea}" stroke-width="5"/>`;
+  m += `<circle cx="${W / 2 - 100}" cy="${-H / 2 + 100}" r="30" fill="none" stroke="${P.linea}" stroke-width="5"/><circle cx="${W / 2 - 100}" cy="${-H / 2 + 190}" r="30" fill="none" stroke="${P.linea}" stroke-width="5"/>`;
+  if (o.magnetron) m += `<rect x="${W / 2 - 152}" y="${H / 2 - 170}" width="104" height="110" rx="10" fill="${P.acento}" fill-opacity=".25" stroke="${P.acento}" stroke-width="5"/>` + tx('MAGNETRÓN', W / 2 - 100, H / 2 - 15, { size: 22, w: 700, fill: P.acento });
+  // plato giratorio
+  m += `<ellipse cx="${-W / 2 + 30 + (W - 230) / 2}" cy="${H / 2 - 62}" rx="200" ry="22" fill="none" stroke="${P.linea}" stroke-width="5"/>`;
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})">${m}${o.dentro || ''}</g>`;
+}
+// Cuenco con comida (vista lateral) centrado en (x, y = base)
+function cuenco(x, y, s = 1, calor = 0, o = {}) {
+  const food = calor > 0 ? mezclaColor(P.suave, P.caliente, calor) : P.suave;
+  let c = `<path d="M-120 -70 Q0 -125 120 -70 Z" fill="${food}" stroke="${P.linea}" stroke-width="6"/>`;
+  c += `<path d="M-140 -70 H140 Q130 0 0 0 Q-130 0 -140 -70 Z" fill="${P.fondo}" stroke="${P.linea}" stroke-width="7"/>`;
+  if (calor > .3) for (let i = -1; i <= 1; i++) c += `<path d="M${i * 50} -130 q-14 -26 0 -50 t0 -50" fill="none" stroke="${P.linea}" stroke-width="6" stroke-linecap="round" opacity="${f(clamp((calor - .3) * 2) * 100) / 100}"/>`;
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})">${c}</g>`;
+}
+function mezclaColor(a, b, k) {
+  const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = h(a), B = h(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(k))).toString(16).padStart(2, '0')).join('');
+}
+function termometro(x, y, h, nivel, color, o = {}) {
+  const lv = clamp(nivel), top = y - h;
+  return `<g ${o.op != null ? `opacity="${o.op}"` : ''}><rect x="${x - 18}" y="${top}" width="36" height="${h}" rx="18" fill="${P.fondo}" stroke="${P.linea}" stroke-width="6"/><rect x="${x - 9}" y="${f(y - (h - 20) * lv - 10)}" width="18" height="${f((h - 20) * lv + 10)}" rx="9" fill="${color}"/><circle cx="${x}" cy="${y + 20}" r="32" fill="${color}" stroke="${P.linea}" stroke-width="6"/></g>`;
+}
+// Mano esquemática (palma), lado: 1 derecha, -1 izquierda
+function mano(x, y, s, lado = 1, o = {}) {
+  const d = `M-60 120 L-60 -20 Q-62 -60 -40 -62 L-40 -130 Q-38 -150 -20 -150 Q-2 -150 0 -130 L0 -150 Q2 -170 20 -170 Q38 -170 40 -150 L40 -135 Q42 -155 60 -155 Q78 -155 80 -135 L80 -100 Q82 -118 98 -118 Q116 -116 116 -96 L116 20 Q116 90 60 120 Z`;
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${f(s * lado)},${s}) rotate(${o.rot || 0})"><path d="${d}" fill="${o.fill || P.fondo}" stroke="${P.linea}" stroke-width="7" stroke-linejoin="round"/></g>`;
+}
+function chispa(x, y, s = 1, op = 1) {
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})" stroke="${P.acento}" stroke-width="6" stroke-linecap="round" opacity="${op}"><line x1="0" y1="-22" x2="0" y2="-8"/><line x1="0" y1="22" x2="0" y2="8"/><line x1="-22" y1="0" x2="-8" y2="0"/><line x1="22" y1="0" x2="8" y2="0"/></g>`;
+}
+function llama(x, y, s = 1) {
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})"><path d="M0 -120 C40 -70 70 -40 60 10 C52 50 20 70 0 70 C-20 70 -55 50 -60 10 C-66 -30 -30 -50 -20 -90 C-5 -60 0 -60 0 -120 Z" fill="${P.caliente}" stroke="${P.linea}" stroke-width="7" stroke-linejoin="round"/><path d="M0 -20 C20 0 26 20 18 40 C10 56 -10 56 -18 40 C-26 22 -10 6 0 -20 Z" fill="${P.acento}"/></g>`;
+}
+function radar(x, y, s = 1, ang = 0) {
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})" stroke="${P.linea}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><line x1="0" y1="0" x2="0" y2="-120"/><path d="M-60 0 h120"/><g transform="translate(0,-130) rotate(${f(ang)})"><path d="M-110 -40 Q0 80 110 -40" fill="${P.fondo}"/><line x1="0" y1="10" x2="0" y2="-70"/><circle cx="0" cy="-74" r="10" fill="${P.acento}"/></g></g>`;
+}
+if (typeof module !== 'undefined') module.exports = { P, fondoPlano, lamina, ln, tx, cota, molecula, onda, microondas, cuenco, mezclaColor, termometro, mano, chispa, llama, radar };
+```
+
 ## `motor/subs.js`
 ```javascript
 // Subtítulos dinámicos: trozos de 2–4 palabras, arriba, con la palabra clave (*así*) enmarcada.
@@ -219,6 +315,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F4F1EA
 <svg id="lienzo" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="subs"></div>
 <script src="kit.js"></script>
+<script src="kit-plano.js"></script>
 <script src="subs.js"></script>
 <script>
 // La carpeta del vídeo se pasa en la URL: pagina.html?v=../videos/001-.../
@@ -304,6 +401,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path');
 const D = path.resolve(process.argv[2]);
 const ctx = vm.createContext({ Math, console });
 vm.runInContext(fs.readFileSync(__dirname + '/kit.js', 'utf8').replace(/^const /gm, 'var ').replace(/^function /gm, 'function '), ctx);
+vm.runInContext(fs.readFileSync(__dirname + '/kit-plano.js', 'utf8').replace(/^const /gm, 'var '), ctx);
 vm.runInContext(fs.readFileSync(__dirname + '/subs.js', 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(D + '/escenas.js', 'utf8').replace(/^const /gm, 'var '), ctx);
 const TI = JSON.parse(fs.readFileSync(D + '/tiempos.json', 'utf8'));
@@ -514,6 +612,20 @@ def s_cierre():
         n = int(1.2 * SR); t = np.arange(n) / SR; x = (np.sin(2 * np.pi * hz(m) * t) + .3 * np.sin(4 * np.pi * hz(m) * t)) * env(n, .003, .45) * .3
         i0 = int(i * .09 * SR); out[i0:i0 + n] += x
     return out
+def s_zumbido():
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 100 * t) + .5 * np.sin(2 * np.pi * 200 * t) + .25 * np.sin(2 * np.pi * 300 * t)) * .25
+    return x * np.minimum(1, t / .15) * np.clip((1.6 - t) / .5, 0, 1)
+def s_contador():
+    out = np.zeros(int(1.0 * SR))
+    for i in range(18): put(out, s_tic() * .7, (i / 18) ** 1.4 * .9)
+    return out
+def s_frotar():
+    n = int(2.2 * SR); t = np.arange(n) / SR
+    return bp(rng.normal(0, 1, n), 800, 4000) * (.3 + .7 * np.abs(np.sin(2 * np.pi * 2.4 * t))) * np.minimum(1, t / .1) * np.clip((2.2 - t) / .4, 0, 1) * .5
+def s_gota():
+    n = int(.18 * SR); t = np.arange(n) / SR; f = 500 + 1400 * (t / .18) ** .5
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .001, .05)
 GEN = {k[2:]: v for k, v in globals().items() if k.startswith('s_')}
 fx = np.zeros(N)
 for e in SFX: put(fx, GEN[e['tipo']](), e['t'], e['vol'])
@@ -1130,3 +1242,275 @@ ESCENAS.portada = function () {
   }
  ]
 }```
+
+## `videos/002-microondas/escenas.js`
+```javascript
+// Vídeo 002 — ¿Cómo calienta el microondas? Estilo C (plano técnico), serie «Por dentro».
+// Zona de dibujo: x 40–910, y 560–1500. Subtítulos arriba (modo oscuro).
+
+const OSC = svg => ({ svg, oscuro: true, fondo: P.fondo });
+const ent = u => eout(prog(u, 0, .35));
+const cruz = (x, y, r, k) => k <= 0 ? '' : ln(x - r * k, y - r * k, x + r * k, y + r * k, { c: P.caliente, w: 14 }) + ln(x + r * k, y - r * k, x - r * k, y + r * k, { c: P.caliente, w: 14 });
+function gota(x, y, s = 1, fill = P.frio) { return `<path transform="translate(${f(x)},${f(y)}) scale(${s})" d="M0 -34 C14 -14 24 0 24 12 A24 24 0 0 1 -24 12 C-24 0 -14 -14 0 -34 Z" fill="${fill}" stroke="${P.linea}" stroke-width="5"/>`; }
+function ondasCavidad(x1, x2, y1, y2, u, op = .5) {
+  let s = ''; for (let i = 0; i < 3; i++) s += onda(x1, x2, lerp(y1, y2, (i + .5) / 3), 22, u * 7 + i, 4, { op, w: 5 }); return s;
+}
+function bolsillo(x, y, s, derr, o = {}) {
+  // bolsillo de bata con barrita; derr 0–1 = cuánto se ha derretido
+  const drip = 120 * derr;
+  let b = `<rect x="-150" y="-40" width="300" height="250" rx="18" fill="${P.fondo}" stroke="${P.linea}" stroke-width="8"/><path d="M-150 0 H150" stroke="${P.linea}" stroke-width="5" stroke-dasharray="14 10"/>`;
+  b += `<g transform="rotate(${f(-8 + 14 * derr)})"><path d="M-60 -150 h120 v${f(140 + drip * .3)} q-20 ${f(10 + drip)} -30 0 q-12 ${f(drip * .6)} -24 0 q-20 ${f(drip * .9)} -36 0 Q-60 ${f(-10 + drip * .3)} -60 -10 Z" fill="#7A4A2A" stroke="${P.linea}" stroke-width="6"/><rect x="-66" y="-170" width="132" height="70" rx="8" fill="${P.acento}" stroke="${P.linea}" stroke-width="6"/></g>`;
+  b += `<path d="M-150 -40 H150 V60 Q0 90 -150 60 Z" fill="${P.fondo}" stroke="${P.linea}" stroke-width="8" stroke-linejoin="round"/>`;
+  if (o.mancha) b += `<path d="M-40 80 q30 -20 60 0 q20 30 -10 50 q-40 10 -50 -20 z" fill="#7A4A2A" opacity="${o.mancha}"/>`;
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})">${b}</g>`;
+}
+function brujula(x, y, r, ang, k = 1) {
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${f(k * 100) / 100})"><circle r="${r}" fill="${P.fondo}" stroke="${P.linea}" stroke-width="8"/>${tx('N', 0, -r + 44, { size: 34, w: 700, fill: P.suave })}<g transform="rotate(${f(ang)})"><path d="M0 ${-r + 30} L20 0 L-20 0 Z" fill="${P.caliente}" stroke="${P.linea}" stroke-width="5"/><path d="M0 ${r - 30} L20 0 L-20 0 Z" fill="${P.linea}" stroke="${P.linea}" stroke-width="5"/></g><circle r="9" fill="${P.acento}"/></g>`;
+}
+function copo(x, y, s, op) { let r = ''; for (let i = 0; i < 3; i++) r += `<line x1="0" y1="-40" x2="0" y2="40" transform="rotate(${i * 60})"/>`; return `<g transform="translate(${x},${y}) scale(${s})" stroke="${P.frio}" stroke-width="8" stroke-linecap="round" opacity="${op}">${r}</g>`; }
+
+const ESCENAS = {
+  // 1 · Gancho: microondas en corte, sin llama. La clave: el agua.
+  s1(u, T, tc) {
+    const tLl = tc('llama'), tAg = tc('agua');
+    const z = eio(prog(T, tAg - .15, tAg + .55));
+    let dentro = ondasCavidad(-320, 120, -170, 90, u, .35) + cuenco(-85, 178, 1.05, .15 + .5 * z);
+    if (T > tAg) for (let i = 0; i < 5; i++) { const k = pop(T, tAg + .25 + i * .08); if (k > 0) dentro += gota(-85 + (i - 2) * 46, 100 - 25 * Math.abs(i - 2) - 10 * Math.sin(u * 4 + i), .55 * k); }
+    let s = fondoPlano() + lamina(1, 'MICROONDAS');
+    const sc = 1 + 1.05 * z;
+    s += g(microondas(475, 1020, 1, { dentro }), `translate(${f(85 * z)},${f(-60 * z)}) ${escala(sc, 390, 1120)}`);
+    if (T > tLl - .1 && z < 1) { const k = pop(T, tLl); s += `<g opacity="${f((1 - z) * 100) / 100}">${llama(740, 660, .7 * k)}${cruz(740, 650, 85, eout(prog(T, tLl + .25, tLl + .5)))}</g>`; }
+    return OSC(`<g opacity="${ent(u + 1)}">${s}</g>`);
+  },
+
+  // 2 · La molécula de agua tiene un lado + y otro −, como una brújula.
+  s2(u, T, tc) {
+    const tPo = tc('positivo'), tNe = tc('negativo'), tBr = tc('brújula');
+    const lado = eio(prog(T, tBr - .2, tBr + .4));
+    let s = fondoPlano() + lamina(2, 'MOLÉCULA DE AGUA');
+    const mx = lerp(475, 300, lado), ms = lerp(2.3, 1.6, lado), ang = 6 * Math.sin(u * 1.6);
+    s += molecula(mx, 1020, ang, ms * (.6 + .4 * ent(u)));
+    // signos
+    if (T > tPo - .1) s += g(etiquetaCaja('+', 0, 0, { size: 120, tc: P.fondo }), `translate(${f(mx)},${f(1020 + 205 * ms / 2.3 + 30)}) scale(${f(pop(T, tPo) * 100) / 100})`);
+    if (T > tNe - .1) s += g(etiquetaCaja('−', 0, 0, { size: 120, fill: P.caliente, tc: P.linea }), `translate(${f(mx)},${f(1020 - 150 * ms / 2.3 - 75)}) scale(${f(pop(T, tNe) * 100) / 100})`);
+    if (T > tBr - .1) { const k = pop(T, tBr); s += brujula(690, 1020, 170, 180 + 8 * Math.sin(u * 2.2), k); s += tx('≈', 495, 1045, { size: 90, w: 700, op: k }); }
+    return OSC(`<g opacity="${ent(u)}">${s}</g>`);
+  },
+
+  // 3 · Las ondas cambian de sentido 2.450 millones de veces por segundo.
+  s3(u, T, tc) {
+    const tOn = tc('ondas'), tCa = tc('cambian'), tNum = tc('2.450'), tSeg = tc('segundo');
+    let s = fondoPlano() + lamina(3, 'MAGNETRÓN Y ONDAS');
+    const kOn = prog(T, tOn - .2, tOn + .5);
+    s += microondas(475, 860, .78, { magnetron: true, dentro: kOn > 0 ? ondasCavidad(-320, 120, -170, 90, u * 1.4, .9 * kOn) : '' });
+    // detalle de la onda con flechas del campo
+    const yO = 1290, fase = u * 5;
+    if (T > tCa - .2) {
+      const k = eout(prog(T, tCa - .2, tCa + .3));
+      s += `<g opacity="${f(k * 100) / 100}">` + ln(90, yO, 860, yO, { c: P.suave, w: 3, dash: '10 10' }) + onda(90, 860, yO, 95, fase, 2.5);
+      for (let i = 0; i < 6; i++) { const x = 140 + i * 135, v = Math.sin((x - 90) / 770 * 2.5 * 2 * Math.PI - fase); if (Math.abs(v) > .15) s += flecha(x, yO, x, yO - 85 * v, { c: P.linea, w: 6, h: 22 }); }
+      s += '</g>';
+    }
+    if (T > tNum - .15) {
+      const kk = eout(prog(T, tNum, tNum + .9)), n = Math.round(2450000000 * kk);
+      s += etiquetaCaja(n.toLocaleString('es-ES').replace(/,/g, '.'), 475, 1450, { size: 62, k: pop(T, tNum), tc: P.fondo });
+    }
+    return OSC(`<g opacity="${ent(u)}">${s}</g>`);
+  },
+
+  // 4 · Las moléculas giran, chocan y se rozan (a cámara súper lenta).
+  s4(u, T, tc) {
+    const tSi = tc('seguirlas'), tCh = tc('chocan'), tRo = tc('rozan');
+    let s = fondoPlano() + lamina(4, 'A CÁMARA SÚPER LENTA');
+    const campo = Math.sin(u * 5.5);
+    s += g(flecha(0, 40, 0, -40, { c: P.acento, w: 10, h: 26 }), `translate(800,700) rotate(${campo > 0 ? 0 : 180})`) + tx('campo', 800, 790, { size: 30, w: 600, fill: P.acento });
+    const agit = clamp(prog(T, tSi - .3, tSi + .3) * .6 + prog(T, tCh, tRo + .6) * .4);
+    const pos = [];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      const i = r * 4 + c, jx = 22 * agit * Math.sin(u * 9 + i * 2.1), jy = 22 * agit * Math.cos(u * 8 + i * 1.3);
+      const x = 160 + c * 165 + (r % 2) * 40 + jx, y = 770 + r * 175 + jy;
+      pos.push([x, y]);
+      const ang = (rnd(i) - .5) * 160 * (1 - agit) + agit * (campo * 70 + 15 * Math.sin(u * 13 + i));
+      s += molecula(x, y, ang, .62);
+    }
+    if (T > tCh - .05) for (let k = 0; k < 5; k++) { const ph = (u * 3 + k * .37) % 1, i = Math.floor(rnd(k + Math.floor(u * 3 + k * .37) * 7) * 15); const p = pos[i], q = pos[i + 1]; s += chispa((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, 1.2, f((1 - ph) * 100) / 100); }
+    s += termometro(870, 1420, 620, .15 + .65 * agit, mezclaColor(P.frio, P.caliente, agit));
+    return OSC(`<g opacity="${ent(u)}">${s}</g>`);
+  },
+
+  // 5 · Analogía: frotarse las manos.
+  s5(u, T, tc) {
+    const tFr = tc('cuando hace frío'), tCa = tc('calor');
+    let s = fondoPlano() + lamina(5, 'ANALOGÍA');
+    const kc = eio(prog(T, tCa - .2, tCa + .5)), mv = 45 * Math.sin(u * 15);
+    const fill = mezclaColor(P.fondo, P.caliente, kc * .7);
+    s += mano(350, 1110 + mv, 1.55, 1, { fill, rot: 24 }) + mano(600, 1110 - mv, 1.55, -1, { fill, rot: 24 });
+    for (let i = 0; i < 4; i++) { const ph = (u * 2 + i / 4) % 1; s += `<path d="M${330 + i * 100} ${f(760 - ph * 120)} q-16 -24 0 -48 t0 -48" fill="none" stroke="${P.caliente}" stroke-width="7" stroke-linecap="round" opacity="${f(kc * (1 - ph) * 100) / 100}"/>`; }
+    if (T > tFr - .1) s += copo(180, 760, 1, f(pop(T, tFr) * (1 - kc) * 100) / 100) + copo(780, 1350, .7, f(pop(T, tFr + .1) * (1 - kc) * 100) / 100);
+    return OSC(`<g opacity="${ent(u)}">${s}</g>`);
+  },
+
+  // 6 · El plato apenas se calienta solo: la comida sí.
+  s6(u, T, tc) {
+    const tPl = tc('plato'), tAg = tc('casi no tiene'), tQu = tc('Si quema'), tCo = tc('comida');
+    let s = fondoPlano() + lamina(6, 'PLATO Y COMIDA');
+    const kh = eio(prog(T, tPl, tAg + .5)), kq = eio(prog(T, tQu, tCo + .6));
+    const food = mezclaColor(P.suave, P.caliente, kh);
+    s += `<ellipse cx="475" cy="1230" rx="320" ry="56" fill="${P.fondo}" stroke="${P.linea}" stroke-width="8"/><ellipse cx="475" cy="1222" rx="220" ry="32" fill="none" stroke="${P.suave}" stroke-width="4"/>`;
+    s += `<path d="M300 1215 Q330 1030 475 1020 Q620 1030 650 1215 Z" fill="${food}" stroke="${P.linea}" stroke-width="7"/>`;
+    if (kh > .4) for (let i = -1; i <= 1; i++) s += `<path d="M${475 + i * 70} 990 q-16 -26 0 -52 t0 -52" fill="none" stroke="${P.linea}" stroke-width="6" stroke-linecap="round" opacity="${f(clamp((kh - .4) * 2) * 100) / 100}"/>`;
+    if (T > tAg - .1) { const k = pop(T, tAg); s += gota(475, 1110, .9 * k, P.frio) + gota(400, 1150, .6 * k, P.frio) + gota(550, 1150, .6 * k, P.frio); s += g(etiquetaCaja('casi sin agua', 0, 0, { size: 40, fill: P.suave, tc: P.fondo }), `translate(475,1340) scale(${f(k * 100) / 100})`); }
+    if (kq > 0) for (let i = 0; i < 4; i++) s += flecha(360 + i * 77, 1190, 345 + i * 82, 1190 + 50 * kq, { c: P.caliente, w: 6, h: 18, op: kq });
+    s += tx('COMIDA', 150, 1470, { size: 30, w: 700, fill: P.suave }) + termometro(150, 1400, 520, .15 + .75 * kh, mezclaColor(P.frio, P.caliente, kh));
+    s += tx('PLATO', 810, 1470, { size: 30, w: 700, fill: P.suave }) + termometro(810, 1400, 520, .12 + .25 * kq, mezclaColor(P.frio, P.caliente, .35 * kq));
+    return OSC(`<g opacity="${ent(u)}">${s}</g>`);
+  },
+
+  // 7 · Mito: no calienta de dentro hacia fuera. Solo unos centímetros; el resto, por contacto.
+  s7(u, T, tc) {
+    const tDF = tc('de dentro hacia fuera'), tEn = tc('Las ondas solo'), tCm = tc('centímetros'), tDe = tc('después');
+    let s = fondoPlano() + lamina(7, 'CORTE DE LA COMIDA');
+    const x1 = 175, y1 = 860, w = 600, h = 440;
+    const kb = eio(prog(T, tEn, tCm + .4)), band = 70 * kb, kd = eio(prog(T, tDe - .1, tDe + 1.6));
+    s += `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="40" fill="${mezclaColor(P.frio, P.caliente, kb)}" stroke="${P.linea}" stroke-width="8"/>`;
+    const ins = band + kd * 150, cold = mezclaColor('#3E79B8', P.caliente, kd * .75);
+    if (ins < 215) s += `<rect x="${f(x1 + ins)}" y="${f(y1 + ins)}" width="${f(w - 2 * ins)}" height="${f(h - 2 * ins)}" rx="${f(Math.max(10, 40 - ins / 3))}" fill="${cold}"/>`;
+    // idea equivocada: flechas desde el centro hacia fuera
+    const kw = prog(T, tDF - .1, tDF + .3) * (1 - prog(T, tEn - .3, tEn));
+    if (kw > 0) { for (let i = 0; i < 4; i++) { const a = i * 90 + 45; s += flecha(475 + 30 * Math.cos(rad(a)), 1080 + 30 * Math.sin(rad(a)), 475 + 180 * Math.cos(rad(a)), 1080 + 150 * Math.sin(rad(a)), { c: P.linea, w: 9, op: kw }); } }
+    if (T > tDF + .25 && T < tEn) s += sello(475, 720, 'MITO', prog(T, tDF + .3, tDF + .55), P.caliente, -8);
+    // ondas que entran por los lados
+    if (kb > 0) { for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) { const yy = 960 + j * 120, xs = sd < 0 ? 60 : 890; s += g(onda(0, 110, 0, 14, u * 8 + j, 2, { w: 5, op: kb }), `translate(${sd < 0 ? xs : xs - 110},${yy})`); } }
+    if (T > tCm - .1) s += cota(x1, y1 - 50, x1 + 70, y1 - 50, '', eout(prog(T, tCm, tCm + .35))) + g(etiquetaCaja('unos cm', 0, 0, { size: 40, tc: P.fondo }), `translate(${x1 + 140},${y1 - 50}) scale(${f(pop(T, tCm + .15) * 100) / 100})`);
+    if (kd > 0) for (let i = 0; i < 4; i++) { const a = i * 90 + 45; s += flecha(475 + 190 * Math.cos(rad(a)), 1080 + 160 * Math.sin(rad(a)), 475 + 80 * Math.cos(rad(a)), 1080 + 60 * Math.sin(rad(a)), { c: P.acento, w: 9, op: clamp(kd * 2) * (1 - prog(T, tDe + 1.4, tDe + 1.8)) }); }
+    return OSC(`<g opacity="${ent(u)}">${s}</g>`);
+  },
+
+  // 8 · Historia: años 40, radares, la golosina derretida en el bolsillo.
+  s8(u, T, tc) {
+    const tA = tc('años 40'), tIn = tc('un ingeniero'), tRa = tc('radares'), tNo = tc('notó'), tDe = tc('derretido');
+    let s = fondoPlano() + lamina(8, 'HISTORIA');
+    if (T > tA - .1) s += etiquetaCaja('AÑOS 40', 475, 680, { k: pop(T, tA), size: 56, rot: -3, tc: P.fondo });
+    const zoom = eio(prog(T, tNo - .2, tNo + .4));
+    const sorpresa = T > tDe + .2;
+    s += monigote({ x: 250, y: 1420, s: 1.05, c: P.linea, relleno: P.fondo, brazos: sorpresa ? 'arriba' : null, cara: sorpresa ? 'sorpresa' : 'feliz', op: ent(u) });
+    if (T > tIn - .1) s += tx('Percy Spencer', 250, 1490, { size: 38, w: 600, fill: P.suave, op: pop(T, tIn) });
+    // bolsillo marcado en el pecho
+    s += `<rect x="215" y="1105" width="56" height="44" rx="6" fill="none" stroke="${P.acento}" stroke-width="5" opacity="${f(zoom * 100) / 100}"/>`;
+    const kr = 1 - zoom;
+    if (kr > 0) { s += `<g opacity="${f(kr * 100) / 100}">${radar(690, 1420, 1.5, 12 * Math.sin(u * 1.2))}`; if (T > tRa - .1) for (let i = 0; i < 3; i++) { const ph = (u * .9 + i / 3) % 1; s += `<path d="M${f(690 - 120 - ph * 160)} ${f(1100 - ph * 200)} a${f(150 + ph * 220)} ${f(150 + ph * 220)} 0 0 1 ${f(240 + ph * 320)} 0" fill="none" stroke="${P.acento}" stroke-width="6" opacity="${f((1 - ph) * pop(T, tRa) * 100) / 100}"/>`; } s += '</g>'; }
+    if (zoom > 0) {
+      s += ln(271, 1105, 470, 900, { c: P.acento, w: 4, op: zoom }) + ln(271, 1149, 470, 1300, { c: P.acento, w: 4, op: zoom });
+      s += `<g opacity="${f(zoom * 100) / 100}"><circle cx="660" cy="1100" r="250" fill="${P.fondo}" stroke="${P.acento}" stroke-width="8"/><clipPath id="lupa"><circle cx="660" cy="1100" r="244"/></clipPath><g clip-path="url(#lupa)">${bolsillo(660, 1120, 1.15, eio(prog(T, tDe - .2, tDe + .8)))}</g></g>`;
+    }
+    return OSC(s);
+  },
+
+  // 9 · El primer microondas a la venta: 1,80 m y unos 340 kg.
+  s9(u, T, tc) {
+    const tMi = tc('1,80'), tKg = tc('340 kilos');
+    let s = fondoPlano() + lamina(9, 'RADARANGE · 1947');
+    const base = 1430, top = 880, kx = ent(u);
+    s += ln(60, base, 890, base, { c: P.suave, w: 4 });
+    s += monigote({ x: 240, y: base, s: 1.2, c: P.linea, relleno: P.fondo, cara: 'sorpresa', mira: 1, op: kx });
+    const ht = lerp(0, base - top, eout(prog(u, 0, .7)));
+    s += `<rect x="520" y="${f(base - ht)}" width="240" height="${f(ht)}" rx="14" fill="${P.fondo}" stroke="${P.linea}" stroke-width="8"/>`;
+    if (ht > 400) s += `<rect x="550" y="${f(base - ht + 60)}" width="180" height="140" rx="10" fill="none" stroke="${P.linea}" stroke-width="5"/><circle cx="600" cy="${f(base - ht + 260)}" r="20" fill="none" stroke="${P.linea}" stroke-width="5"/><circle cx="680" cy="${f(base - ht + 260)}" r="20" fill="none" stroke="${P.linea}" stroke-width="5"/>` + ln(550, base - 120, 730, base - 120, { c: P.suave, w: 4 }) + ln(550, base - 70, 730, base - 70, { c: P.suave, w: 4 });
+    if (T > tMi - .1) s += cota(840, base, 840, top, '1,80 m', eout(prog(T, tMi, tMi + .5)), { dx: -40, size: 44 });
+    if (T > tKg - .1) s += g(etiquetaCaja('≈ 340 kg', 0, 0, { size: 60, rot: -4, tc: P.fondo }), `translate(640,1240) scale(${f(pop(T, tKg) * 100) / 100})`);
+    return OSC(s);
+  },
+
+  // 10 · Remate: el aparato de casa empezó con un bolsillo pringado. Cierre.
+  s10(u, T, tc, esc) {
+    const tCa = tc('casa'), tBo = tc('bolsillo pringado'), tFin = esc.b - 1.1;
+    let s = fondoPlano();
+    if (T > tCa - .1) s += microondas(475, 840, .62 * pop(T, tCa), {});
+    s += bolsillo(475, 1260, 1.05 * ent(u), 1, { mancha: clamp(prog(T, tBo, tBo + .4)) });
+    const kf = prog(T, tFin, tFin + .35);
+    if (kf > 0) s += `<rect width="1080" height="1920" fill="${P.fondo}" opacity="${f(kf * .94 * 100) / 100}"/>` + g(`<rect x="-330" y="-110" width="660" height="220" rx="40" fill="${C.acento}" stroke="${P.linea}" stroke-width="10"/>` + txt('¿Y eso cómo va?', 0, 26, { size: 78, w: 700 }), `translate(${CX},1000) scale(${f(back(kf) * 100) / 100}) rotate(-3)`);
+    return { svg: s, oscuro: true, fondo: P.fondo, sinSubs: kf > .5 };
+  },
+};
+
+// Portada
+ESCENAS.portada = function () {
+  let s = fondoPlano();
+  s += tx('¿Cómo calienta', CX, 330, { size: 96, w: 700 }) + tx('sin', CX - 230, 470, { size: 96, w: 700 });
+  s += etiquetaCaja('FUEGO?', CX + 70, 440, { size: 110, rot: -3, tc: P.fondo });
+  s += microondas(475, 960, .95, { magnetron: true, dentro: ondasCavidad(-320, 120, -170, 90, 1.2, .9) + cuenco(-85, 178, 1.05, .8) });
+  s += molecula(250, 1340, 20, 1.1, { signos: 1 }) + molecula(700, 1350, -35, 1.1, { signos: 1 });
+  return { svg: s, sinSubs: true };
+};
+
+function SFX(tc, TI, tramos) {
+  const e = [], add = (t, tipo, vol = 1) => e.push({ t: +t.toFixed(3), tipo, vol });
+  tramos.slice(1).forEach(x => add(x.a + .02, 'whoosh', .5));
+  add(0.05, 'zumbido', .5); add(tc('llama'), 'pop', .7); add(tc('llama') + .3, 'tic', .8); add(tc('agua'), 'gota', .8);
+  add(tc('positivo'), 'pop', .7); add(tc('negativo'), 'pop', .7); add(tc('brújula'), 'tic', .7);
+  add(tc('ondas'), 'zumbido', .6); add(tc('2.450'), 'contador', .7); add(tc('segundo'), 'ding', .5);
+  add(tc('chocan'), 'pop', .5); add(tc('chocan') + .3, 'pop', .4); add(tc('rozan'), 'pop', .4);
+  add(tc('frotarte'), 'frotar', .8); add(tc('cuando hace frío'), 'tic', .5); add(tc('calor'), 'brillo', .6);
+  add(tc('plato'), 'estira', .4); add(tc('casi no tiene'), 'gota', .7); add(tc('Si quema'), 'pop', .5);
+  add(tc('de dentro hacia fuera') + .3, 'sello', 1); add(tc('Las ondas solo'), 'whoosh', .4); add(tc('centímetros') + .15, 'pop', .6); add(tc('después'), 'brillo', .5);
+  add(tc('años 40'), 'golpe', .7); add(tc('radares'), 'bip', .5); add(tc('notó') - .1, 'whoosh', .4); add(tc('derretido'), 'gota', .9);
+  add(tc('1,80'), 'estira', .6); add(tc('340 kilos'), 'golpe', 1);
+  add(tc('casa'), 'ding', .9); add(tc('bolsillo pringado'), 'gota', .6); add(tramos[tramos.length - 1].b - 1.1, 'cierre', .8);
+  return e.sort((a, b) => a.t - b.t);
+}
+if (typeof module !== 'undefined') module.exports = { ESCENAS, SFX };
+```
+
+## `videos/002-microondas/timeline.json`
+```json
+{
+ "titulo": "Cómo calienta el microondas",
+ "voces": {"narrador": {"voz": "em_alex", "vel": 1.05}},
+ "inicio": 0.15,
+ "items": [
+  {"escena": "s1"},
+  {"linea": "L1", "texto": "¿Cómo calienta el microondas la comida... si dentro no hay ni una llama?",
+   "trozos": ["¿Cómo calienta", "el *microondas*", "la comida", "si dentro no hay", "ni una *llama*?"]},
+  {"pausa": 0.35},
+  {"linea": "L2", "texto": "El truco está en el agua que lleva la comida.",
+   "trozos": ["El truco está", "en el *agua*", "que lleva la comida"]},
+  {"pausa": 0.4},
+  {"escena": "s2"},
+  {"linea": "L3", "texto": "Cada molécula de agua tiene un lado positivo y otro negativo, como la aguja de una brújula.",
+   "trozos": ["Cada *molécula* de agua", "tiene un lado *positivo*", "y otro *negativo*", "como la aguja", "de una *brújula*"]},
+  {"pausa": 0.35},
+  {"escena": "s3"},
+  {"linea": "L4", "texto": "El microondas llena la caja de ondas que cambian de sentido dos mil cuatrocientos cincuenta millones de veces por segundo.",
+   "trozos": ["El microondas", "llena la caja", "de *ondas*", "que cambian de sentido", "*2.450 millones*", "de veces", "por *segundo*"]},
+  {"pausa": 0.35},
+  {"escena": "s4"},
+  {"linea": "L5", "texto": "Las moléculas intentan seguirlas: giran, chocan y se rozan unas con otras.",
+   "trozos": ["Las moléculas", "intentan *seguirlas*", "*giran*", "*chocan*", "y se *rozan*", "unas con otras"]},
+  {"pausa": 0.3},
+  {"escena": "s5"},
+  {"linea": "L6", "texto": "Es como frotarte las manos cuando hace frío: tanto roce acaba en calor.",
+   "trozos": ["Es como *frotarte*", "*las manos*", "cuando hace frío", "tanto roce", "acaba en *calor*"]},
+  {"pausa": 0.4},
+  {"escena": "s6"},
+  {"linea": "L7", "texto": "Por eso el plato apenas se calienta por sí solo: casi no tiene agua. Si quema, es por la comida de encima.",
+   "trozos": ["Por eso el *plato*", "apenas se calienta", "por sí solo", "casi no tiene *agua*", "Si quema", "es por la *comida*", "de encima"]},
+  {"pausa": 0.4},
+  {"escena": "s7"},
+  {"linea": "L8", "texto": "Y no, no calienta de dentro hacia fuera. Las ondas solo entran unos centímetros; el centro se calienta después, por contacto.",
+   "trozos": ["Y no", "no calienta", "*de dentro hacia fuera*", "Las ondas solo entran", "unos *centímetros*", "el centro se calienta", "*después*", "por contacto"]},
+  {"pausa": 0.45},
+  {"escena": "s8"},
+  {"linea": "L9", "texto": "Lo mejor es cómo se descubrió. En los años cuarenta, un ingeniero que trabajaba con radares notó que la golosina de su bolsillo se había derretido.",
+   "trozos": ["Lo mejor", "es cómo se *descubrió*", "En los *años 40*", "un ingeniero", "que trabajaba con *radares*", "notó que la golosina", "de su *bolsillo*", "se había *derretido*"]},
+  {"pausa": 0.35},
+  {"escena": "s9"},
+  {"linea": "L10", "texto": "El primer microondas que se vendió medía un metro ochenta, y pesaba unos trescientos cuarenta kilos.",
+   "trozos": ["El primer microondas", "que se vendió", "medía *1,80 metros*", "y pesaba unos", "*340 kilos*"]},
+  {"pausa": 0.4},
+  {"escena": "s10"},
+  {"linea": "L11", "texto": "Ese aparato que tienes en casa empezó con un bolsillo pringado.",
+   "trozos": ["Ese aparato", "que tienes en *casa*", "empezó con un", "*bolsillo pringado*"]},
+  {"pausa": 1.1}
+ ]
+}
+```

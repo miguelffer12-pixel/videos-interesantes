@@ -9,7 +9,7 @@
 |---|---|---|
 | Nombre | **¿Y eso cómo va?** · usuario sugerido: `@yesocomova` (alternativas: `@yesocomova_`, `@y.eso.como.va`) | Es una pregunta, igual que los ganchos, y suena muy de España. |
 | Estilo base | **A · Monigotes en pantalla partida**: fondo crema `#F4F1EA`, trazo `#2B2B2B`, grises cálidos y **un solo acento mostaza `#FFB020`** (rojo `#E5533D` solo para «MITO» o tachar) | Comparar a dos personas es el formato que más funciona en el nicho, y además es rápido de producir. |
-| Estilo 2 | **C · Plano técnico** (fondo azul de plano `#14305A`, líneas claras y el mismo acento mostaza) para «cómo funciona» de objetos | Diferencia el canal frente a los que usan 3D. Se crea su kit en el primer vídeo que lo use. |
+| Estilo 2 | **C · Plano técnico** (fondo azul de plano `#14305A`, rejilla, «FIG. n — …» arriba, líneas claras, acento mostaza, coral `#FF6B57` para calor y azul `#6FB7FF` para frío) para «cómo funciona» de objetos | Diferencia el canal frente a los que usan 3D. Kit hecho en el vídeo 002 (`motor/kit-plano.js`). |
 | Estilo especial | B · Libro ilustrado con acuarela: solo para especiales (historia o animales) si los A y C funcionan | Es el más lento de producir. |
 | Tipografía | **Fredoka** (redonda y amable), negrita para los subtítulos | Se lee bien en el móvil y tiene personalidad. |
 | Personaje | No hay mascota: los protagonistas son monigotes y el «estás aquí» mostaza | Menos dibujo por vídeo y la identidad está en el color y el formato. |
@@ -54,22 +54,22 @@ Modelos: Opus si hay que dibujar un kit nuevo (el primer vídeo del estilo C o m
 | N.º | Vídeo | Serie | Estado |
 |---|---|---|---|
 | 001 | ¿Por qué caminamos en círculos? | Dos personas, un hábito | Entregado el 1-dic-2026 |
+| 002 | ¿Cómo calienta el microondas sin fuego? | Por dentro (estilo C, kit creado) | Entregado el 1-dic-2026 |
 
 ## 6. Cola de ideas (en orden; la tarea diaria coge la primera)
 Los datos se comprueban al escribir cada guion. Si alguno no se confirma en 2 fuentes, se pasa a la siguiente idea.
 
-1. **¿Cómo calienta el microondas sin fuego?** (C · Por dentro). Analogía: una multitud a la que mandan girar millones de veces por segundo y se calienta por el roce. Giro: se descubrió por una chocolatina que se derritió en un bolsillo (Percy Spencer, años 40). *Kit C nuevo → Opus.*
-2. **Estos dos estudian lo mismo. Uno lo olvida casi todo en un día.** (A · Dos personas). La curva del olvido (Ebbinghaus, 1885) y el repaso espaciado. Giro: Ebbinghaus experimentó consigo mismo con sílabas sin sentido.
-3. **¿Cómo duerme un delfín sin ahogarse?** (A · Bicho raro). Duerme con medio cerebro. Giro: algunas aves también lo hacen, incluso volando (fragatas, estudio de 2016).
-4. **¿Cómo sabe tu móvil dónde estás?** (C · Por dentro). Satélites con relojes atómicos. Giro: sin corregir la relatividad de Einstein, el GPS se equivocaría kilómetros cada día.
-5. **¿Por qué llorar cortando cebolla?** (C · Por dentro). Un gas que se forma al romper las células. Giro: en Japón crearon una cebolla que no hace llorar.
-6. **El pulpo tiene tres corazones… y uno se para al nadar** (A · Bicho raro). Giro: por eso prefiere arrastrarse.
-7. **¿Por qué se arrugan los dedos en el agua?** (A · Dos personas). No es el agua: lo controla el sistema nervioso (si el nervio está dañado, no se arrugan). Giro: la hipótesis del agarre en mojado, contada como hipótesis.
-8. **¿Por qué la semana tiene 7 días?** (A). Babilonia y las fases de la Luna. Giro: la Francia revolucionaria probó semanas de 10 días.
-9. **Si el cielo es azul, ¿por qué el atardecer es naranja?** (C). La luz azul se dispersa más. Giro: en Marte el atardecer es azul (NASA).
-10. **Estos dos están en clase: uno bosteza y el otro también** (A · Dos personas). Por qué se contagia el bostezo. Giro: también entre perros y personas (solo si se confirma en 2 fuentes).
-11. **¿Qué hay dentro de un código de barras?** (C · Por dentro). Giro: lo primero que se escaneó fue un paquete de chicles (1974).
-12. **¿Cómo «habla» el mando con la tele?** (C · Por dentro). Luz infrarroja en clave. Giro: la cámara del móvil la ve.
+1. **Estos dos estudian lo mismo. Uno lo olvida casi todo en un día.** (A · Dos personas). La curva del olvido (Ebbinghaus, 1885) y el repaso espaciado. Giro: Ebbinghaus experimentó consigo mismo con sílabas sin sentido.
+2. **¿Cómo duerme un delfín sin ahogarse?** (A · Bicho raro). Duerme con medio cerebro. Giro: algunas aves también lo hacen, incluso volando (fragatas, estudio de 2016).
+3. **¿Cómo sabe tu móvil dónde estás?** (C · Por dentro). Satélites con relojes atómicos. Giro: sin corregir la relatividad de Einstein, el GPS se equivocaría kilómetros cada día.
+4. **¿Por qué llorar cortando cebolla?** (C · Por dentro). Un gas que se forma al romper las células. Giro: en Japón crearon una cebolla que no hace llorar.
+5. **El pulpo tiene tres corazones… y uno se para al nadar** (A · Bicho raro). Giro: por eso prefiere arrastrarse.
+6. **¿Por qué se arrugan los dedos en el agua?** (A · Dos personas). No es el agua: lo controla el sistema nervioso (si el nervio está dañado, no se arrugan). Giro: la hipótesis del agarre en mojado, contada como hipótesis.
+7. **¿Por qué la semana tiene 7 días?** (A). Babilonia y las fases de la Luna. Giro: la Francia revolucionaria probó semanas de 10 días.
+8. **Si el cielo es azul, ¿por qué el atardecer es naranja?** (C). La luz azul se dispersa más. Giro: en Marte el atardecer es azul (NASA).
+9. **Estos dos están en clase: uno bosteza y el otro también** (A · Dos personas). Por qué se contagia el bostezo. Giro: también entre perros y personas (solo si se confirma en 2 fuentes).
+10. **¿Qué hay dentro de un código de barras?** (C · Por dentro). Giro: lo primero que se escaneó fue un paquete de chicles (1974).
+11. **¿Cómo «habla» el mando con la tele?** (C · Por dentro). Luz infrarroja en clave. Giro: la cámara del móvil la ve.
 
 ## 7. Automatización (pendiente de activar)
 - **Diaria:** coge la idea 1 de la cola → comprueba los datos → escribe el guion → lo revisa → lo produce → actualiza este plan (pasa la idea a «Hechos») → manda el MP4, la portada y el post al móvil.

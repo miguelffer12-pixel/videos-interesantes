@@ -112,6 +112,20 @@ def s_cierre():
         n = int(1.2 * SR); t = np.arange(n) / SR; x = (np.sin(2 * np.pi * hz(m) * t) + .3 * np.sin(4 * np.pi * hz(m) * t)) * env(n, .003, .45) * .3
         i0 = int(i * .09 * SR); out[i0:i0 + n] += x
     return out
+def s_zumbido():
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 100 * t) + .5 * np.sin(2 * np.pi * 200 * t) + .25 * np.sin(2 * np.pi * 300 * t)) * .25
+    return x * np.minimum(1, t / .15) * np.clip((1.6 - t) / .5, 0, 1)
+def s_contador():
+    out = np.zeros(int(1.0 * SR))
+    for i in range(18): put(out, s_tic() * .7, (i / 18) ** 1.4 * .9)
+    return out
+def s_frotar():
+    n = int(2.2 * SR); t = np.arange(n) / SR
+    return bp(rng.normal(0, 1, n), 800, 4000) * (.3 + .7 * np.abs(np.sin(2 * np.pi * 2.4 * t))) * np.minimum(1, t / .1) * np.clip((2.2 - t) / .4, 0, 1) * .5
+def s_gota():
+    n = int(.18 * SR); t = np.arange(n) / SR; f = 500 + 1400 * (t / .18) ** .5
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .001, .05)
 GEN = {k[2:]: v for k, v in globals().items() if k.startswith('s_')}
 fx = np.zeros(N)
 for e in SFX: put(fx, GEN[e['tipo']](), e['t'], e['vol'])
