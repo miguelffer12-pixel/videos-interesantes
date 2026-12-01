@@ -76,6 +76,8 @@ En 2009, unos científicos del Instituto Max Planck soltaron a voluntarios con G
 ```
 ⚠️ Al publicar, activa «Contenido generado con IA» (TikTok: Más opciones → Etiqueta de contenido de IA; YouTube: «Contenido alterado o sintético»; Instagram: etiqueta «IA»).
 
+Textos completos por red (TikTok, YouTube e Instagram): `entrega/textos-publicacion.md`.
+
 ## Archivos
 - `entrega/001-caminar-en-circulos.mp4`: 1080×1920, 30 fps, 64,9 s, -14,0 LUFS, -2,1 dBTP, AAC 192 kbps
 - `entrega/001-caminar-en-circulos-portada.jpg`

@@ -24,7 +24,11 @@
 - Voz: Kokoro `em_alex` a 1,05 (narrador). `ef_dora` y `em_santa` quedan para un segundo personaje si hace falta.
 - Música lo-fi generada a 78 BPM, unos 21 dB por debajo de la voz (con «ducking»). Los efectos son puntuales: pop, whoosh, ding, sello, lápiz o pasos.
 - Mezcla: -14 LUFS, ≤ -2 dBTP, AAC 192 kbps.
-- Entrega: MP4 + portada JPG + post (gancho en la 1.ª línea, 2–3 líneas, pregunta, 5–8 hashtags y aviso de IA).
+- Entrega: MP4 + portada JPG + `entrega/textos-publicacion.md`, con un texto por red:
+  - **TikTok**: descripción (gancho en la 1.ª línea, 2–3 líneas, pregunta y 6–8 hashtags), texto de portada, comentario fijado y aviso de IA.
+  - **YouTube Shorts**: título de 100 caracteres como máximo con la frase que se busca + #shorts, descripción con el dato y la fuente, 10–15 etiquetas (sacadas con vidIQ keyword research, país ES) y aviso de «contenido sintético».
+  - **Instagram Reels**: descripción con una llamada a guardar el vídeo, 6–8 hashtags y etiqueta de IA.
+  - Hashtags: 2 amplios (#curiosidades #sabiasque) + 2 del tema + 2 de nicho con búsquedas en España.
 
 ## 3. Reglas de contenido
 - Sí: hábitos comparando a dos personas, animales con un dato curioso y objetos cotidianos por dentro. También ciencia, historia, tecnología y cuerpo humano si se cuentan como curiosidad.
