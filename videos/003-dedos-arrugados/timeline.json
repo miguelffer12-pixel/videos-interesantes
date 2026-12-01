@@ -1,0 +1,202 @@
+{
+ "titulo": "Por qué se arrugan los dedos en el agua",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 1.07
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "¿Por qué se te arrugan los dedos en el agua? Te adelanto algo: no es por el agua.",
+   "trozos": [
+    "¿Por qué se te arrugan",
+    "los *dedos*",
+    "en el agua?",
+    "Te adelanto algo:",
+    "*no es por el agua*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L2",
+   "texto": "Siempre se dijo que la piel se empapa como una esponja, y se arruga.",
+   "trozos": [
+    "Siempre se dijo",
+    "que la piel se empapa",
+    "como una *esponja*",
+    "y se arruga"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L3",
+   "texto": "Pero en los años treinta, unos médicos vieron algo raro: los pacientes con un nervio de la mano cortado tenían esos dedos lisos, aunque pasaran el mismo rato en el agua.",
+   "trozos": [
+    "Pero en los *años 30*",
+    "unos médicos",
+    "vieron algo *raro*",
+    "los pacientes",
+    "con un *nervio* de la mano",
+    "*cortado*",
+    "tenían esos dedos *lisos*",
+    "aunque pasaran",
+    "el mismo rato en el agua"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L4",
+   "texto": "O sea: las arrugas las encarga tu sistema nervioso.",
+   "trozos": [
+    "O sea:",
+    "las arrugas las encarga",
+    "tu *sistema nervioso*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L5",
+   "texto": "Tras un rato en remojo, los nervios estrechan los vasos sanguíneos de las yemas. La piel de encima pierde volumen, y se frunce.",
+   "trozos": [
+    "Tras un rato en *remojo*",
+    "los nervios estrechan",
+    "los *vasos sanguíneos*",
+    "de las yemas",
+    "La piel de encima",
+    "pierde *volumen*",
+    "y se *frunce*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s6"
+  },
+  {
+   "linea": "L6",
+   "texto": "Como una funda de cojín cuando le sacas relleno: sobra tela, y salen pliegues.",
+   "trozos": [
+    "Como una funda",
+    "de *cojín*",
+    "cuando le sacas *relleno*",
+    "sobra tela",
+    "y salen *pliegues*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s7"
+  },
+  {
+   "linea": "L7",
+   "texto": "Tanto, que los médicos lo usan como prueba para ver si un nervio funciona.",
+   "trozos": [
+    "Tanto, que los médicos",
+    "lo usan como *prueba*",
+    "para ver si",
+    "un *nervio funciona*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s8"
+  },
+  {
+   "linea": "L8",
+   "texto": "¿Y para qué sirve? Una idea es que hacen de dibujo de neumático, para agarrar mejor en mojado.",
+   "trozos": [
+    "¿Y para qué *sirve*?",
+    "Una idea es",
+    "que hacen de dibujo",
+    "de *neumático*",
+    "para agarrar mejor",
+    "*en mojado*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s9"
+  },
+  {
+   "linea": "L9",
+   "texto": "En dos mil trece, un estudio dijo que sí, con canicas mojadas. Al año siguiente, otro no vio ninguna diferencia. El debate sigue abierto.",
+   "trozos": [
+    "En *2013*",
+    "un estudio dijo *que sí*",
+    "con canicas mojadas",
+    "Al año siguiente",
+    "otro *no vio*",
+    "ninguna diferencia",
+    "El debate",
+    "sigue *abierto*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s10"
+  },
+  {
+   "linea": "L10",
+   "texto": "Y lo más curioso: un estudio pequeño de dos mil veinticinco vio que las arrugas salen siempre con el mismo dibujo.",
+   "trozos": [
+    "Y lo más *curioso*",
+    "un estudio pequeño",
+    "de *2025*",
+    "vio que las arrugas",
+    "salen siempre",
+    "con el *mismo dibujo*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L11",
+   "texto": "Como una segunda huella dactilar... que solo aparece en la bañera.",
+   "trozos": [
+    "Como una segunda",
+    "*huella dactilar*",
+    "que solo aparece",
+    "en la *bañera*"
+   ]
+  },
+  {
+   "pausa": 1.1
+  }
+ ]
+}

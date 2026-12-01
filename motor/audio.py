@@ -149,7 +149,7 @@ mix = vz + fondo
 import pyloudnorm as pyln
 from scipy.ndimage import minimum_filter1d
 meter = pyln.Meter(SR)
-def limita(x, techo_db=-3.2):
+def limita(x, techo_db=-3.6):
     thr = 10 ** (techo_db / 20)
     up = np.abs(signal.resample_poly(x, 4, 1)).reshape(-1, 4).max(1)[:len(x)]
     gmin = np.minimum(1, thr / np.maximum(up, 1e-9))
