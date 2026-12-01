@@ -1,0 +1,219 @@
+{
+ "titulo": "Por qué caminamos en círculos",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 1.05
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "Estos dos creen que caminan en línea recta. Solo uno lo consigue.",
+   "trozos": [
+    "Estos dos creen",
+    "que caminan",
+    "en *línea recta*",
+    "Solo *uno*",
+    "lo consigue"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "linea": "L2",
+   "texto": "Mismo bosque, sin mapa ni brújula. La diferencia está en el cielo.",
+   "trozos": [
+    "Mismo *bosque*",
+    "sin mapa",
+    "ni *brújula*",
+    "La diferencia",
+    "está en *el cielo*"
+   ]
+  },
+  {
+   "pausa": 0.5
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L3",
+   "texto": "En dos mil nueve, unos científicos del Instituto Max Plank lo pusieron a prueba.",
+   "trozos": [
+    "En *2009*",
+    "unos científicos",
+    "del Instituto",
+    "*Max Planck*",
+    "lo pusieron *a prueba*"
+   ]
+  },
+  {
+   "pausa": 0.25
+  },
+  {
+   "linea": "L4",
+   "texto": "Soltaron a voluntarios con GPS en un bosque y en el Sáhara. Una sola orden: ir siempre recto.",
+   "trozos": [
+    "Soltaron a voluntarios",
+    "con *GPS*",
+    "en un *bosque*",
+    "y en el *Sáhara*",
+    "Una sola orden:",
+    "ir siempre *recto*"
+   ]
+  },
+  {
+   "pausa": 0.5
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L5",
+   "texto": "Con el sol a la vista, se desviaban un poco, pero mantenían el rumbo.",
+   "trozos": [
+    "Con el *sol*",
+    "a la vista",
+    "se desviaban un poco",
+    "pero mantenían",
+    "*el rumbo*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "linea": "L6",
+   "texto": "Con el cielo nublado, empezaron a dar vueltas. Algunos cruzaron su propio camino varias veces, sin darse cuenta.",
+   "trozos": [
+    "Con el cielo *nublado*",
+    "empezaron a dar",
+    "*vueltas*",
+    "Algunos cruzaron",
+    "su *propio camino*",
+    "varias veces",
+    "sin *darse cuenta*"
+   ]
+  },
+  {
+   "pausa": 0.45
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L7",
+   "texto": "¿Y con los ojos vendados? Peor todavía. Algunos daban vueltas de menos de veinte metros.",
+   "trozos": [
+    "¿Y con los ojos",
+    "*vendados*?",
+    "Peor todavía",
+    "Algunos daban vueltas",
+    "de menos de",
+    "*20 metros*"
+   ]
+  },
+  {
+   "pausa": 0.45
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L8",
+   "texto": "¿Y si es por tener una pierna más larga que la otra? También lo comprobaron. No es eso.",
+   "trozos": [
+    "¿Y si es por tener",
+    "una *pierna más larga*",
+    "que la otra?",
+    "También lo *comprobaron*",
+    "*No es eso*"
+   ]
+  },
+  {
+   "pausa": 0.45
+  },
+  {
+   "escena": "s6"
+  },
+  {
+   "linea": "L9",
+   "texto": "Es como trazar una raya larga sin regla. Cada trocito se tuerce solo un poco... y al final, te sale una curva.",
+   "trozos": [
+    "Es como trazar",
+    "una raya",
+    "*sin regla*",
+    "Cada trocito",
+    "se tuerce *un poco*",
+    "y al final",
+    "te sale una *curva*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s7"
+  },
+  {
+   "linea": "L10",
+   "texto": "Con cada paso, tu cerebro calcula hacia dónde es recto. Sin nada lejano a lo que mirar, esos pequeños errores se van sumando.",
+   "trozos": [
+    "Con cada *paso*",
+    "tu *cerebro* calcula",
+    "hacia dónde",
+    "es *recto*",
+    "Sin nada *lejano*",
+    "a lo que mirar",
+    "esos pequeños *errores*",
+    "se van *sumando*"
+   ]
+  },
+  {
+   "pausa": 0.5
+  },
+  {
+   "escena": "s8"
+  },
+  {
+   "linea": "L11",
+   "texto": "El sol hace de regla. Por eso, en las películas, el que se pierde en el bosque acaba otra vez en el mismo árbol.",
+   "trozos": [
+    "El *sol*",
+    "hace de *regla*",
+    "Por eso",
+    "en las *películas*",
+    "el que se pierde",
+    "en el bosque",
+    "acaba otra vez",
+    "en el *mismo árbol*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s9"
+  },
+  {
+   "linea": "L12",
+   "texto": "No es un fallo de guion. Sin sol, tú harías lo mismo.",
+   "trozos": [
+    "No es un fallo",
+    "de *guion*",
+    "Sin *sol*",
+    "tú harías",
+    "*lo mismo*"
+   ]
+  },
+  {
+   "pausa": 1.1
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+modelos/
+videos/*/escenas/
+videos/*/revision/
+videos/*/voz/
+videos/*/audio/
+videos/*/tiempos.js
+__pycache__/

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fuentes/fredoka.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F4F1EA}
+#lienzo{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.sub{position:absolute;left:475px;top:250px;width:860px;transform-origin:50% 50%;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:92px;line-height:1.12;color:#2B2B2B;letter-spacing:-0.5px}
+.sub .k{display:inline-block;background:#FFB020;border:8px solid #2B2B2B;border-radius:18px;padding:0 20px 4px;transform:rotate(-2deg);margin:0 4px}
+.oscuro .sub{color:#F2F6FF}
+.oscuro .sub .k{border-color:#F2F6FF;color:#14305A}
+</style></head><body>
+<svg id="lienzo" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="subs"></div>
+<script src="kit.js"></script>
+<script src="subs.js"></script>
+<script>
+// La carpeta del vídeo se pasa en la URL: pagina.html?v=../videos/001-.../
+const V = new URLSearchParams(location.search).get('v');
+function cargar(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s);});}
+window.listo = (async()=>{ await cargar(V+'tiempos.js'); await cargar(V+'escenas.js'); await document.fonts.load('700 90px Fredoka'); await document.fonts.load('600 48px Fredoka'); await document.fonts.ready; return true; })();
+window.frame = function(T){
+  const esc = escenaEn(T, TIEMPOS);
+  const tc = tcDe(TIEMPOS.trozos);
+  const r = ESCENAS[esc.id](T - esc.a, T, tc, esc);
+  document.getElementById('lienzo').innerHTML = r.svg || r;
+  document.body.className = r.oscuro ? 'oscuro' : '';
+  document.body.style.background = r.fondo || '#F4F1EA';
+  document.getElementById('subs').innerHTML = r.sinSubs ? '' : subsHTML(T, TIEMPOS.trozos);
+};
+</script></body></html>
