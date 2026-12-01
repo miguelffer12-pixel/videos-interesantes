@@ -56,20 +56,22 @@ Modelos: Opus si hay que dibujar un kit nuevo (el primer vídeo del estilo C o m
 | 001 | ¿Por qué caminamos en círculos? | Dos personas, un hábito | Entregado el 1-dic-2026 |
 | 002 | ¿Cómo calienta el microondas sin fuego? | Por dentro (estilo C, kit creado) | Entregado el 1-dic-2026 |
 | 003 | ¿Por qué se arrugan los dedos en el agua? | Dos personas, un hábito | Entregado el 1-dic-2026 |
+| 004 | ¿Por qué la cebolla te hace llorar? | Por dentro | Entregado el 1-dic-2026 |
 
 ## 6. Cola de ideas (en orden; la tarea diaria coge la primera)
+> Numeración de la primera lista que se le enseñó al usuario (cuando pide «haz el N», es esta): 1 círculos ✅ · 2 delfines · 3 microondas ✅ · 4 GPS · 5 cielo azul/Marte · 6 cebolla ✅ · 7 curva del olvido · 8 semana de 7 días · 9 dedos arrugados ✅ · 10 pulpo.
+
 Los datos se comprueban al escribir cada guion. Si alguno no se confirma en 2 fuentes, se pasa a la siguiente idea.
 
 1. **Estos dos estudian lo mismo. Uno lo olvida casi todo en un día.** (A · Dos personas). La curva del olvido (Ebbinghaus, 1885) y el repaso espaciado. Giro: Ebbinghaus experimentó consigo mismo con sílabas sin sentido.
 2. **¿Cómo duerme un delfín sin ahogarse?** (A · Bicho raro). Duerme con medio cerebro. Giro: algunas aves también lo hacen, incluso volando (fragatas, estudio de 2016).
 3. **¿Cómo sabe tu móvil dónde estás?** (C · Por dentro). Satélites con relojes atómicos. Giro: sin corregir la relatividad de Einstein, el GPS se equivocaría kilómetros cada día.
-4. **¿Por qué llorar cortando cebolla?** (C · Por dentro). Un gas que se forma al romper las células. Giro: en Japón crearon una cebolla que no hace llorar.
-5. **El pulpo tiene tres corazones… y uno se para al nadar** (A · Bicho raro). Giro: por eso prefiere arrastrarse.
-6. **¿Por qué la semana tiene 7 días?** (A). Babilonia y las fases de la Luna. Giro: la Francia revolucionaria probó semanas de 10 días.
-7. **Si el cielo es azul, ¿por qué el atardecer es naranja?** (C). La luz azul se dispersa más. Giro: en Marte el atardecer es azul (NASA).
-8. **Estos dos están en clase: uno bosteza y el otro también** (A · Dos personas). Por qué se contagia el bostezo. Giro: también entre perros y personas (solo si se confirma en 2 fuentes).
-9. **¿Qué hay dentro de un código de barras?** (C · Por dentro). Giro: lo primero que se escaneó fue un paquete de chicles (1974).
-10. **¿Cómo «habla» el mando con la tele?** (C · Por dentro). Luz infrarroja en clave. Giro: la cámara del móvil la ve.
+4. **El pulpo tiene tres corazones… y uno se para al nadar** (A · Bicho raro). Giro: por eso prefiere arrastrarse.
+5. **¿Por qué la semana tiene 7 días?** (A). Babilonia y las fases de la Luna. Giro: la Francia revolucionaria probó semanas de 10 días.
+6. **Si el cielo es azul, ¿por qué el atardecer es naranja?** (C). La luz azul se dispersa más. Giro: en Marte el atardecer es azul (NASA).
+7. **Estos dos están en clase: uno bosteza y el otro también** (A · Dos personas). Por qué se contagia el bostezo. Giro: también entre perros y personas (solo si se confirma en 2 fuentes).
+8. **¿Qué hay dentro de un código de barras?** (C · Por dentro). Giro: lo primero que se escaneó fue un paquete de chicles (1974).
+9. **¿Cómo «habla» el mando con la tele?** (C · Por dentro). Luz infrarroja en clave. Giro: la cámara del móvil la ve.
 
 ## 7. Automatización (pendiente de activar)
 - **Diaria:** coge la idea 1 de la cola → comprueba los datos → escribe el guion → lo revisa → lo produce → actualiza este plan (pasa la idea a «Hechos») → manda el MP4, la portada y el post al móvil.

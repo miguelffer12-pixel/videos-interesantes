@@ -1,0 +1,196 @@
+{
+ "titulo": "Por qué la cebolla te hace llorar",
+ "voces": {
+  "narrador": {
+   "voz": "em_alex",
+   "vel": 1.07
+  }
+ },
+ "inicio": 0.15,
+ "items": [
+  {
+   "escena": "s1"
+  },
+  {
+   "linea": "L1",
+   "texto": "¿Por qué lloras al cortar cebolla... si no te ha hecho nada?",
+   "trozos": [
+    "¿Por qué *lloras*",
+    "al cortar *cebolla*",
+    "si no te ha",
+    "hecho *nada*?"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s2"
+  },
+  {
+   "linea": "L2",
+   "texto": "Porque la cebolla esconde un arma de dos piezas. En sus células guarda, por separado, unas moléculas con azufre y una enzima. Entera, no se tocan.",
+   "trozos": [
+    "Porque la cebolla",
+    "esconde un *arma*",
+    "de *dos piezas*",
+    "En sus células",
+    "guarda, por separado",
+    "unas moléculas",
+    "con *azufre*",
+    "y una *enzima*",
+    "Entera,",
+    "*no se tocan*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s3"
+  },
+  {
+   "linea": "L3",
+   "texto": "Al cortarla, rompes las células, y las dos piezas se mezclan.",
+   "trozos": [
+    "Al *cortarla*",
+    "rompes las células",
+    "y las dos piezas",
+    "se *mezclan*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s4"
+  },
+  {
+   "linea": "L4",
+   "texto": "Como esas pulseras de luz de las fiestas: las doblas, se rompe un tubito, se juntan dos líquidos, y se encienden.",
+   "trozos": [
+    "Como esas *pulseras*",
+    "*de luz*",
+    "de las fiestas",
+    "las *doblas*",
+    "se rompe un tubito",
+    "se juntan dos líquidos",
+    "y se *encienden*"
+   ]
+  },
+  {
+   "pausa": 0.3
+  },
+  {
+   "escena": "s5"
+  },
+  {
+   "linea": "L5",
+   "texto": "Lo que sale es un gas, que sube hasta tus ojos e irrita sus nervios. Y el ojo hace lo de siempre: suelta lágrimas para lavar lo que le molesta.",
+   "trozos": [
+    "Lo que sale",
+    "es un *gas*",
+    "que sube",
+    "hasta tus *ojos*",
+    "e irrita sus nervios",
+    "Y el ojo",
+    "hace lo de siempre",
+    "suelta *lágrimas*",
+    "para *lavar*",
+    "lo que le molesta"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s6"
+  },
+  {
+   "linea": "L6",
+   "texto": "Lo curioso: hasta dos mil dos se creía que ese gas salía solo. Una empresa japonesa descubrió que hacía falta otra enzima más... y ganó un Ig Nóbel, el premio a la ciencia más curiosa.",
+   "trozos": [
+    "Lo *curioso*",
+    "hasta *2002*",
+    "se creía que ese gas",
+    "salía *solo*",
+    "Una empresa *japonesa*",
+    "descubrió que hacía falta",
+    "*otra enzima* más",
+    "y ganó un *Ig Nobel*",
+    "el premio a la ciencia",
+    "más *curiosa*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s7"
+  },
+  {
+   "linea": "L7",
+   "texto": "Después, bajando esas enzimas, crearon una cebolla que no hace llorar. La llamaron Smail Bol: bola sonriente.",
+   "trozos": [
+    "Después, bajando",
+    "esas enzimas",
+    "crearon una cebolla",
+    "que *no hace llorar*",
+    "La llamaron",
+    "*Smile Ball*",
+    "bola *sonriente*"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "linea": "L7b",
+   "texto": "En otros países venden otra parecida, lograda tras unos treinta años de cruces.",
+   "trozos": [
+    "En otros países",
+    "venden otra parecida",
+    "lograda tras unos",
+    "*30 años* de cruces"
+   ]
+  },
+  {
+   "pausa": 0.35
+  },
+  {
+   "escena": "s8"
+  },
+  {
+   "linea": "L7c",
+   "texto": "¿Y si no tienes ninguna? Un estudio de dos mil veinticinco lo grabó a cámara superlenta: con cuchillo afilado y cortando despacio, saltan menos gotitas.",
+   "trozos": [
+    "¿Y si no tienes *ninguna*?",
+    "Un estudio de *2025*",
+    "lo grabó",
+    "a cámara *superlenta*",
+    "con cuchillo *afilado*",
+    "y cortando *despacio*",
+    "saltan menos *gotitas*"
+   ]
+  },
+  {
+   "pausa": 0.4
+  },
+  {
+   "escena": "s9"
+  },
+  {
+   "linea": "L8",
+   "texto": "Porque llorar con la cebolla no es pena. Es química.",
+   "trozos": [
+    "Porque llorar",
+    "con la cebolla",
+    "no es *pena*",
+    "Es *química*"
+   ]
+  },
+  {
+   "pausa": 1.0
+  }
+ ]
+}
